@@ -75,6 +75,20 @@
                         </li>
                         {{- end }}
                     </ul>
+                    {{- /* Small screens: the same links in a dropdown (CSS swaps the two at 768px). */}}
+                    <details class="lang-dropdown">
+                        <summary title="{{ $page.Language.Label }}">{{ $page.Lang | upper }}</summary>
+                        <ul>
+                            {{- range site.Home.AllTranslations }}
+                            {{- if ne .Lang $page.Lang }}
+                            {{- $home := . }}
+                            {{- $target := $home }}
+                            {{- range where $page.Translations "Lang" $home.Lang }}{{ $target = . }}{{ end }}
+                            <li><a href="{{ $target.Permalink }}" hreflang="{{ $home.Lang }}" lang="{{ $home.Lang }}" data-lang="{{ $home.Lang }}">{{ $home.Lang | upper }} · {{ $home.Language.Label }}</a></li>
+                            {{- end }}
+                            {{- end }}
+                        </ul>
+                    </details>
                 {{- end }}
             </div>
             {{- end }}
@@ -107,10 +121,14 @@
     </nav>
     {{- /* Outside .logo-switches: PaperMod's `.logo-switches>*` sets display:inline-flex, which would render a script as text. */}}
     <script>
-        document.querySelectorAll(".lang-menu a[data-lang]").forEach(function (a) {
+        document.querySelectorAll(".lang-menu a[data-lang], .lang-dropdown a[data-lang]").forEach(function (a) {
             a.addEventListener("click", function () {
                 try { localStorage.setItem("pref-lang", a.dataset.lang); } catch (e) { }
             });
+        });
+        document.addEventListener("click", function (e) {
+            var d = document.querySelector(".lang-dropdown[open]");
+            if (d && !d.contains(e.target)) d.removeAttribute("open");
         });
     </script>
 </header>
