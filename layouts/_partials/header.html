@@ -75,13 +75,6 @@
                         </li>
                         {{- end }}
                     </ul>
-                    <script>
-                        document.querySelectorAll(".lang-menu a[data-lang]").forEach(function (a) {
-                            a.addEventListener("click", function () {
-                                try { localStorage.setItem("pref-lang", a.dataset.lang); } catch (e) { }
-                            });
-                        });
-                    </script>
                 {{- end }}
             </div>
             {{- end }}
@@ -112,4 +105,12 @@
             {{- end }}
         </ul>
     </nav>
+    {{- /* Outside .logo-switches: PaperMod's `.logo-switches>*` sets display:inline-flex, which would render a script as text. */}}
+    <script>
+        document.querySelectorAll(".lang-menu a[data-lang]").forEach(function (a) {
+            a.addEventListener("click", function () {
+                try { localStorage.setItem("pref-lang", a.dataset.lang); } catch (e) { }
+            });
+        });
+    </script>
 </header>
