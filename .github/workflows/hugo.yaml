@@ -45,6 +45,8 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0
+      - name: Check translations
+        run: scripts/check-translations
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5

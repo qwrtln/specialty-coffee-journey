@@ -1,0 +1,35 @@
+- id: tagcat_origin
+  translation: "Страна происхождения"
+- id: tagcat_roasting
+  translation: "Страна обжарки"
+- id: tagcat_processing
+  translation: "Обработка"
+- id: tagcat_roaster
+  translation: "Обжарщик"
+- id: tagcat_year
+  translation: "Год"
+- id: tagcat_varietal
+  translation: "Разновидность"
+
+- id: rss_title
+  translation: "{{ .Title }} — {{ .Site }}"
+- id: rss_description
+  translation: "Последние записи — {{ .Site }}"
+- id: rss_description_in
+  translation: "Последние записи: {{ .Title }} — {{ .Site }}"
+
+- id: loading_more_posts
+  translation: "Загрузка новых записей…"
+
+- id: toggle_theme
+  translation: "Сменить тему"
+- id: go_to_top
+  translation: "наверх"
+- id: go_to_top_title
+  translation: "Наверх (Alt + G)"
+- id: breadcrumb
+  translation: "Навигационная цепочка"
+- id: search_label
+  translation: "поиск"
+- id: search_results
+  translation: "результаты поиска"

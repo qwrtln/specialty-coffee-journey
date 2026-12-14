@@ -156,3 +156,17 @@ html[data-theme="dark"] h3 img[src$=".svg"] {
   letter-spacing: normal !important;
   padding: 0.5rem 1rem !important;
 }
+
+/* Language switcher (layouts/_partials/header.html) */
+.lang-menu .lang-current {
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 0 0.4rem;
+    text-decoration: underline;
+    text-underline-offset: 0.3rem;
+    text-decoration-thickness: 2px;
+}
+
+.lang-menu .lang-sep {
+    color: var(--secondary);
+}

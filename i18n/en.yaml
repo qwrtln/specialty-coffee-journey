@@ -1,0 +1,41 @@
+# Site strings. Merged over PaperMod's i18n; PaperMod's own keys (prev_page, next_page, …) come from the theme.
+
+# Tag category headings on /tags/ (ids match data/tag_categories.yaml)
+- id: tagcat_origin
+  translation: "Country of Origin"
+- id: tagcat_roasting
+  translation: "Country of Roasting"
+- id: tagcat_processing
+  translation: "Processing"
+- id: tagcat_roaster
+  translation: "Roaster"
+- id: tagcat_year
+  translation: "Year"
+- id: tagcat_varietal
+  translation: "Varietal"
+
+# RSS channel text (layouts/rss.xml)
+- id: rss_title
+  translation: "{{ .Title }} on {{ .Site }}"
+- id: rss_description
+  translation: "Recent content on {{ .Site }}"
+- id: rss_description_in
+  translation: "Recent content in {{ .Title }} on {{ .Site }}"
+
+# lazyload.js
+- id: loading_more_posts
+  translation: "Loading more posts..."
+
+# Screen-reader and tooltip text
+- id: toggle_theme
+  translation: "Toggle theme"
+- id: go_to_top
+  translation: "go to top"
+- id: go_to_top_title
+  translation: "Go to Top (Alt + G)"
+- id: breadcrumb
+  translation: "Breadcrumb"
+- id: search_label
+  translation: "search"
+- id: search_results
+  translation: "search results"

@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""Check the PL and RU translations of the site's content.
+
+Runs as the pre-commit hook (.githooks/pre-commit) and as a CI step before
+the Hugo build. Enable the hook once per clone with:
+
+    git config core.hooksPath .githooks
+
+Usage: scripts/check-translations   (from anywhere inside the repository)
+
+Checks:
+1. Stale translations. Every content/**/x.pl.md and x.ru.md (term files
+   content/tags/<key>/_index.{pl,ru}.md excepted) must have front matter
+   `translated_from` equal to `git hash-object x.md`. For a stale
+   translation the script prints the diff from the source page it was made
+   from (found in git by that blob hash) to the current source page, or says
+   that a full retranslation is needed.
+2. Missing term titles. Every country tag (categories `origin` and
+   `roasting` in data/tag_categories.yaml) used by a source page needs
+   content/tags/<key>/_index.pl.md and _index.ru.md. Every process tag
+   (category `processing`) needs _index.ru.md.
+3. Missing translations. Every source page needs x.pl.md and x.ru.md.
+   Off until launch: see CHECK_MISSING_TRANSLATIONS.
+
+Exits 1 when any check fails. Python 3 standard library only.
+"""
+
+import difflib
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+# Turned on in the launch commit, when every source page is translated.
+CHECK_MISSING_TRANSLATIONS = False
+
+LANGS = ("pl", "ru")
+# Tag categories in data/tag_categories.yaml -> languages that need a term title.
+TERM_TITLE_LANGS = {
+    "origin": ("pl", "ru"),
+    "roasting": ("pl", "ru"),
+    "processing": ("ru",),
+}
+
+
+def git(*args, root):
+    return subprocess.run(
+        ["git", *args], cwd=root, capture_output=True, text=True
+    )
+
+
+def front_matter(path):
+    text = path.read_text(encoding="utf-8")
+    m = re.match(r"---\n(.*?)\n---\n", text, re.S)
+    return m.group(1) if m else ""
+
+
+def fm_value(fm, key):
+    m = re.search(rf"^{key}:[ \t]*(.*)$", fm, re.M)
+    if not m:
+        return None
+    return m.group(1).strip().strip("'\"")
+
+
+def fm_tags(fm, path):
+    m = re.search(r"^tags:[ \t]*(.*)$", fm, re.M)
+    if not m:
+        return []
+    raw = m.group(1).strip()
+    if not (raw.startswith("[") and raw.endswith("]")):
+        sys.exit(f"{path}: cannot read tags (expected a [..] list): {raw!r}")
+    return [t.strip().strip("'\"") for t in raw[1:-1].split(",") if t.strip()]
+
+
+def urlize(tag):
+    # Hugo's default term path for the tags in data/tag_categories.yaml.
+    return re.sub(r"\s+", "-", tag.strip()).lower()
+
+
+def tag_categories(root):
+    """Map category key -> list of tags, read from data/tag_categories.yaml."""
+    cats, current, in_tags = {}, None, False
+    for line in (root / "data/tag_categories.yaml").read_text(encoding="utf-8").splitlines():
+        if m := re.match(r"^  (\w+):\s*$", line):
+            current, in_tags = m.group(1), False
+            cats[current] = []
+        elif re.match(r"^    tags:\s*$", line):
+            in_tags = True
+        elif re.match(r"^    \w+:", line):
+            in_tags = False
+        elif in_tags and (m := re.match(r"^\s+-\s+(.+?)\s*$", line)):
+            cats[current].append(m.group(1).strip("'\""))
+    return cats
+
+
+def is_term_file(rel):
+    return rel.parts[:2] == ("content", "tags")
+
+
+def source_of(rel):
+    """content/a/x.pl.md -> content/a/x.md"""
+    return rel.with_name(rel.name.rsplit(".", 2)[0] + ".md")
+
+
+def check_stale(root, translations):
+    problems = []
+    for rel in translations:
+        src = source_of(rel)
+        if not (root / src).exists():
+            problems.append(f"{rel}: source page {src} does not exist.")
+            continue
+        current = git("hash-object", str(src), root=root).stdout.strip()
+        stamped = fm_value(front_matter(root / rel), "translated_from")
+        if stamped == current:
+            continue
+        if not stamped:
+            problems.append(f"{rel}: no translated_from. Full retranslation needed from {src}.")
+            continue
+        old = git("cat-file", "blob", stamped, root=root)
+        if old.returncode != 0:
+            problems.append(
+                f"{rel}: translated_from {stamped} not found in git history. "
+                f"Full retranslation needed from {src}."
+            )
+            continue
+        diff = "".join(
+            difflib.unified_diff(
+                old.stdout.splitlines(keepends=True),
+                (root / src).read_text(encoding="utf-8").splitlines(keepends=True),
+                fromfile=f"{src} @ {stamped[:10]} (translated from)",
+                tofile=f"{src} (current)",
+            )
+        )
+        problems.append(f"{rel}: stale. Changes in {src} since translation:\n{diff}")
+    return problems
+
+
+def check_term_titles(root, sources):
+    cats = tag_categories(root)
+    needed = {}  # tag -> set of langs
+    for cat, langs in TERM_TITLE_LANGS.items():
+        for tag in cats.get(cat, []):
+            needed.setdefault(urlize(tag), set()).update(langs)
+    used = {}
+    for rel in sources:
+        for tag in fm_tags(front_matter(root / rel), rel):
+            used.setdefault(urlize(tag), tag)
+    problems = []
+    for key in sorted(set(used) & set(needed)):
+        for lang in sorted(needed[key]):
+            term = Path("content/tags") / key / f"_index.{lang}.md"
+            if not (root / term).exists():
+                problems.append(f"tag '{used[key]}': missing term title {term}")
+    return problems
+
+
+def check_missing(root, sources):
+    problems = []
+    for rel in sources:
+        for lang in LANGS:
+            t = rel.with_name(f"{rel.stem}.{lang}.md")
+            if not (root / t).exists():
+                problems.append(f"{rel}: missing translation {t}")
+    return problems
+
+
+def main():
+    top = git("rev-parse", "--show-toplevel", root=Path.cwd())
+    if top.returncode != 0:
+        sys.exit("check-translations: not inside a git repository")
+    root = Path(top.stdout.strip())
+
+    sources, translations = [], []
+    for p in sorted((root / "content").rglob("*.md")):
+        rel = p.relative_to(root)
+        lang = rel.suffixes[-2][1:] if len(rel.suffixes) >= 2 else None
+        if lang in LANGS:
+            if not is_term_file(rel):
+                translations.append(rel)
+        elif not is_term_file(rel):
+            sources.append(rel)
+
+    sections = [
+        ("Stale translations", check_stale(root, translations)),
+        ("Missing term titles", check_term_titles(root, sources)),
+    ]
+    if CHECK_MISSING_TRANSLATIONS:
+        sections.append(("Missing translations", check_missing(root, sources)))
+
+    failed = False
+    for title, problems in sections:
+        if problems:
+            failed = True
+            print(f"== {title} ({len(problems)})")
+            for p in problems:
+                print(f"- {p}")
+            print()
+    if failed:
+        print("Translation check failed. Fix: run /translate-page")
+        return 1
+    print("Translation check passed.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

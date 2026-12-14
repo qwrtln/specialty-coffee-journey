@@ -9,11 +9,15 @@
 </header>
 
 {{ $tagCategories := hugo.Data.tag_categories }}
+{{- $categories := slice }}
+{{- range $id, $category := $tagCategories.categories }}
+    {{- $categories = $categories | append (merge $category (dict "id" $id)) }}
+{{- end }}
 
 <div class="terms-tags">
-{{- range $category := sort $tagCategories.categories "order" }}
+{{- range $category := sort $categories "order" }}
     <div class="tag-category">
-        <h2 class="tag-header">{{ $category.name }}</h2>
+        <h2 class="tag-header">{{ i18n (printf "tagcat_%s" $category.id) }}</h2>
         <div class="tag-group">
         {{- $categoryTags := slice }}
         {{- range $category.tags }}

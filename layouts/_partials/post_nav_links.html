@@ -13,14 +13,14 @@
 <nav class="paginav">
   {{- with $prev }}
     <a class="prev" href="{{ .Permalink }}">
-      <span class="title">« Prev</span>
+      <span class="title">{{ i18n "prev_page" }}</span>
       <br>
       <span>{{ .Title }}</span>
     </a>
   {{- end }}
   {{- with $next }}
     <a class="next" href="{{ .Permalink }}">
-      <span class="title">Next »</span>
+      <span class="title">{{ i18n "next_page" }}</span>
       <br>
       <span>{{ .Title }}</span>
     </a>

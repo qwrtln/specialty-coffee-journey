@@ -1,0 +1,24 @@
+{{- /* Root redirect: only the English home page "/" redirects, to the preferred language
+       (set by the language switcher), else to the first browser language starting with pl or ru. */ -}}
+{{- if and .IsHome (eq .RelPermalink "/") }}
+{{- $homes := dict }}
+{{- range .Translations }}{{ $homes = merge $homes (dict .Lang .RelPermalink) }}{{ end }}
+<script>
+    (function () {
+        var homes = {{ $homes }};
+        var target;
+        var preferred = null;
+        try { preferred = localStorage.getItem("pref-lang"); } catch (e) { }
+        if (preferred !== null) {
+            target = homes[preferred];
+        } else {
+            var langs = navigator.languages || [navigator.language];
+            for (var i = 0; i < langs.length; i++) {
+                var code = String(langs[i]).toLowerCase().slice(0, 2);
+                if (homes[code]) { target = homes[code]; break; }
+            }
+        }
+        if (target) location.replace(target);
+    })();
+</script>
+{{- end }}

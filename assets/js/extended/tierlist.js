@@ -1,3 +1,6 @@
+// "" for English, "/pl" or "/ru" otherwise (layouts/_partials/extend_footer.html).
+const tierLangPrefix = document.currentScript.dataset.langPrefix;
+
 document.addEventListener('DOMContentLoaded', () => {
   const tierLists = document.querySelectorAll('.tier-list');
 
@@ -28,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
                            .replace(/&/g, '')           // Remove apersands
                            .replace(/'/g, '')           // Remove apostrophes
 
-        itemElement.href = `/tags/${encodeURIComponent(tagUrl)}/`;
+        itemElement.href = `${tierLangPrefix}/tags/${encodeURIComponent(tagUrl)}/`;
 
         items.appendChild(itemElement);
       });
