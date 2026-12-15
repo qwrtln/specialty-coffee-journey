@@ -20,7 +20,7 @@ Checks:
    content/tags/<key>/_index.pl.md and _index.ru.md. Every process tag
    (category `processing`) needs _index.ru.md.
 3. Missing translations. Every source page needs x.pl.md and x.ru.md.
-   Off until launch: see CHECK_MISSING_TRANSLATIONS.
+   On since launch: see CHECK_MISSING_TRANSLATIONS.
 
 Exits 1 when any check fails. Python 3 standard library only.
 """
@@ -32,7 +32,7 @@ import sys
 from pathlib import Path
 
 # Turned on in the launch commit, when every source page is translated.
-CHECK_MISSING_TRANSLATIONS = False
+CHECK_MISSING_TRANSLATIONS = True
 
 LANGS = ("pl", "ru")
 # Tag categories in data/tag_categories.yaml -> languages that need a term title.
