@@ -14,4 +14,3 @@ Non-coffee notes resulting from experimental processing are evident, though.
 ![Pikola Colombia Rodrigo Sanchez](/2023/17a.jpg)
 ![Pikola Colombia Rodrigo Sanchez](/2023/17b.jpg)
 ![Pikola Colombia Rodrigo Sanchez](/2023/17c.jpg)
-![Pikola Colombia Rodrigo Sanchez](/2023/17d.jpg)

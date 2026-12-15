@@ -7,7 +7,7 @@ cover:
 translated_from: eab9d571d90dd6ad5fb2a16ec4292e196c2ccb06
 ---
 
-Polując na zestaw degustacyjny [The Fermentation Project](https://www.thefermentationproject.com/), zauważyłem, że ma go w ofercie Father's – palarnia, której kawy próbowałem [bardzo](/pl/coffee/2024/fathers-uganda-zebigi/) [dawno](/pl/coffee/2020/fathers-ethiopia-bensa-asefa/) temu.
+Polując na zestaw degustacyjny [The Fermentation Project](https://www.thefermentationproject.com/), zauważyłem, że ma go w ofercie Father's, palarnia, której kawy próbowałem [bardzo](/pl/coffee/2024/fathers-uganda-zebigi/) [dawno](/pl/coffee/2020/fathers-ethiopia-bensa-asefa/) temu.
 Do zamówienia dorzuciłem też tę kawę.
 
 Miałem spore zapasy, więc zaparzyłem mniej więcej 2/3 paczki, a potem przez jakiś miesiąc jej nie ruszałem.

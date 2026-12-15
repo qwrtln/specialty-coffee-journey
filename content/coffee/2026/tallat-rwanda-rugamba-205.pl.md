@@ -13,7 +13,7 @@ W takich miejscach bariści są zwykle dobrze wyszkoleni i potrafią wydobyć z 
 Obróbka honey zdarza się rzadko, dlatego trudno wyczuć, co ją wyróżnia.
 Tutaj pierwsze łyki były bardzo ciężkie i intensywne, ale z każdym kolejnym robiło się przyjemniej i dopiliśmy kawę, zanim zdążyła choćby przestygnąć.
 
-Tak nam się spodobało, że postanowiliśmy wziąć paczkę do domu (chociaż nie przepadam za omniroastami).
+Tak nam się spodobało, że postanowiliśmy zabrać paczkę do domu (chociaż nie przepadam za omniroastami).
 Takie historie często kończą się rozczarowaniem, bo w domu nie umiesz powtórzyć tego, co zrobił barista, ale tym razem udało mi się zaparzyć ją idealnie.
 Naprawdę bardzo dobra kawa, a nie tylko chwyt marketingowy.
 

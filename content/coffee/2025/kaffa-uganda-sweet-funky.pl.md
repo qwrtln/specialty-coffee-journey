@@ -8,7 +8,7 @@ cover:
 translated_from: 43e8b3bd9bcd93bbb6769722be671a0e85a40d9a
 ---
 
-Rzadko trafia się kawa bez choćby odrobiny goryczy – tylko delikatny smak soku z agrestu.
+Rzadko trafia się kawa bez choćby odrobiny goryczy. Tu jest tylko delikatny smak soku z agrestu.
 Polecam ją zwłaszcza do parzenia dla znajomych, którzy twierdzą, że kawa jest gorzka albo kwaśna.
 Ta nie jest ani gorzka, ani kwaśna.
 

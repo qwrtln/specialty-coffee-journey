@@ -8,8 +8,8 @@ cover:
 translated_from: 33713752812ffd83722126d1fff0554af37c1a7e
 ---
 
-Kupując tę paczkę, miałem przyjemność poznać palacza z Kawepale.
-Zawsze miło spotkać innego pasjonata kawy.
+Kupując tę paczkę, miałem przyjemność poznać człowieka, który odpowiada za wypalenie tej kawy.
+Miło spotkać innego pasjonata.
 Historia nepalskich mnichów, którzy obrabiają kawę z użyciem koziego mleka, mocno mnie zaintrygowała, ale smak okazał się raczej mało oryginalny.
 Nigdy nie wierz punktom SCA, które palarnia sama sobie wystawia na paczce.
 

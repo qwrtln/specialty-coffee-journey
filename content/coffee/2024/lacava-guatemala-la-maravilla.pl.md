@@ -8,7 +8,7 @@ cover:
 translated_from: 388ff40b7b023eee118c8604184eac52dbb1cced
 ---
 
-Mam mieszane uczucia co do tej grafiki wygenerowanej przez AI – od razu widać, że w prompcie był Van Gogh.
+Mam mieszane uczucia co do tej grafiki wygenerowanej przez AI. Od razu widać, że w prompcie był Van Gogh.
 Sama kawa była za to całkiem przyzwoita.
 Lacava nie zawodzi.
 

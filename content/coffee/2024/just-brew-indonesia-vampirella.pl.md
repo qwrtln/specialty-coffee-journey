@@ -8,7 +8,7 @@ cover:
 translated_from: b9b73ff7ff9506b78f8987470fc51f3012eccdb1
 ---
 
-Nauczka na przyszłość – nie daj się nabrać na chwyt w stylu „smakuje jak kiszona kapusta”.
+Nauczka na przyszłość: nie dać się nabrać na chwyty marketingowe w stylu „smakuje jak kiszona kapusta”.
 Większość kawy wylądowała w koszu, bo ledwo dało się ją pić.
 
 ![Just Brew Indonesia Vampirella](/2024/06.jpg)

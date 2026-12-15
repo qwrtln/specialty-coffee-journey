@@ -8,12 +8,12 @@ cover:
 translated_from: 9e72b1211ab8f9d034b505ea31a0900f678b4583
 ---
 
-La Cabra to po hiszpańsku „koza” – dość osobliwa nazwa jak na duńską palarnię.
+La Cabra to po hiszpańsku „koza”. Dość osobliwa nazwa jak na duńską palarnię.
 Być może to nawiązanie do etiopskiej legendy o tym, jak odkryto kawę.
 Pierwszy raz zetknąłem się z nimi podczas krótkiego wyjazdu: wszedłem do obiecująco wyglądającej kawiarni i dostałem niesamowicie czystą kawę z Delter Press.
 
 Kawiarnia, która parzy w Delterze, to wielka rzadkość, a skoro kawa była tak niesamowicie czysta, to oczywiście zamówiłem paczkę.
-Ich ceny są raczej wysokie, ale jakość – bez zarzutu.
+Ich ceny są raczej wysokie, ale jakość bez zarzutu.
 Dużo obiecują i naprawdę dotrzymują słowa.
 Ta kawa jako codzienny napar dobrze sprawdzała się zarówno w Aeropressie, jak i w Delterze.
 

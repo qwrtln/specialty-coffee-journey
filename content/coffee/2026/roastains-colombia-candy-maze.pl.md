@@ -13,7 +13,7 @@ Serio.
 Dokładnie tak, jak napisano na paczce.
 
 Wygląda na to, że kolumbijscy farmerzy naprawdę eksperymentują ze swoimi uprawami.
-Zdumiewa mnie, że potrafią uzyskać tak bogaty, wręcz ekstrawagancki smak bez żadnej infuzji – czyli cały smak pochodzi z samych ziaren.
+Zdumiewa mnie, że potrafią uzyskać tak bogaty, wręcz ekstrawagancki smak bez żadnej infuzji, czyli cały smak pochodzi z samych ziaren.
 
 Wypróbowałem mnóstwo receptur, zarówno w Aeropressie, jak i w V60, i za każdym razem wychodziło coś innego.
 W pewnym momencie wróciłem nawet do kawiarni po jeszcze jeden napar, żeby porównać go ze swoimi próbami.

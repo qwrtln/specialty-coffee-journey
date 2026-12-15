@@ -8,7 +8,7 @@ cover:
 translated_from: aa14e08914081bf68be68ba933e9c0fe151dc354
 ---
 
-Niestety, tę kawę zamówiłem u sprzedawcy i dotarła już po zalecanej dacie „Najlepiej spożyć przed”.
+Niestety, tę kawę zamówiłem w sklepie (nie w palarni), a dotarła już po zalecanym terminie spożycia.
 Jak można się było spodziewać, smak był płaski i w niczym nie przypominał typowego profilu Geishy.
 Gorzkie (i drogie) doświadczenie, którego nie zamierzam powtarzać.
 

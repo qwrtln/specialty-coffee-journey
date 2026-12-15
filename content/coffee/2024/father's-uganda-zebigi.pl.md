@@ -8,7 +8,7 @@ cover:
 translated_from: 0a005853536c6cf1e5bf82f24b6f09d9bf8e1f3c
 ---
 
-Ciekawe palenie bez cienia kwaśności.
+Ciekawe palenie bez odrobiny kwasowości.
 To moja pierwsza kawa z Ugandy, więc trudno mi ją z czymś porównać.
 Idealna dla kogoś, kto nie lubi niespodzianek w filiżance.
 

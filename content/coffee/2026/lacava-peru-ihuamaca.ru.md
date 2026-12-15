@@ -7,7 +7,7 @@ cover:
 translated_from: ac44cdb9c4e87fa10d28027de2e26cd1694575b6
 ---
 
-Типичный для Lacava универсальный кофе — то, что нужно для работы.
+Типичный для Lacava универсальный кофе. То, что нужно для работы.
 
 ![Lacava Peru Ihuamaca](/2026/04a.webp)
 ![Lacava Peru Ihuamaca](/2026/04b.webp)

@@ -9,7 +9,7 @@ translated_from: a577e7f82b9836441898aee1aebd3ae8392d3021
 ---
 
 Cokolwiek palarnia rozumie przez „Special edition”, ta kawa chyba zasługuje na to miano, bo smak był naprawdę wyjątkowy.
-Porównanie do [cukierków PEZ](https://en.wikipedia.org/wiki/Pez) (widoczne na paczce) jest ciekawe, choć ja nazwałbym to smakiem miętowym z nutą czegoś zielonego, roślinnego, jak seler – ale w bardzo dobrym sensie.
+Porównanie do [cukierków PEZ](https://en.wikipedia.org/wiki/Pez) (widoczne na paczce) jest ciekawe, choć ja nazwałbym to smakiem miętowym z nutą czegoś zielonego, roślinnego, jak seler. Ale w bardzo dobrym sensie.
 Smak był tak intensywny, że utrzymywał się nawet wtedy, gdy piłem kawę zaraz po słodkim deserze.
 Zwykle, kiedy cukier przytłoczy twoje kubki smakowe, nawet najbardziej wyrazista kawa smakuje prawie jak woda.
 

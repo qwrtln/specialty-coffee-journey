@@ -10,7 +10,7 @@ translated_from: 5382884239945fda9a026cae4738850621a29be2
 Nowa palarnia, i to z ciekawostką: prowadzi ją Gwatemalczyk, który pali wyłącznie kawę z Gwatemali.
 Wypatrzyliśmy ją w jednej z lokalnych kawiarni.
 Stosunek jakości do ceny jest przyzwoity, ale tylko wtedy, gdy kupujesz przecenione czteropaki.
-W smaku – niewymagająca kawa na co dzień.
+W smaku to niewymagająca kawa na co dzień.
 Do tego *Venecia* to odmiana, na którą wcześniej nie trafiliśmy.
 
 ![Coffee Rain Guatemala San Jerónimo Miramar](/2026/10a.webp)

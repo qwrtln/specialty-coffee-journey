@@ -7,7 +7,7 @@ cover:
 translated_from: eab9d571d90dd6ad5fb2a16ec4292e196c2ccb06
 ---
 
-Охотясь за дегустационным набором [The Fermentation Project](https://www.thefermentationproject.com/), я заметил, что его продаёт Father's — обжарщик, чей кофе я пробовал [очень](/ru/coffee/2024/fathers-uganda-zebigi/) [давно](/ru/coffee/2020/fathers-ethiopia-bensa-asefa/).
+Охотясь за дегустационным набором [The Fermentation Project](https://www.thefermentationproject.com/), я заметил, что его продаёт Father's. Это обжарщик, чей кофе я пробовал [очень](/ru/coffee/2024/fathers-uganda-zebigi/) [давно](/ru/coffee/2020/fathers-ethiopia-bensa-asefa/).
 Заодно добавил в заказ и этот кофе.
 
 Запасов у меня хватало, поэтому я заварил примерно 2/3 пачки, а потом около месяца её не трогал.
