@@ -78,7 +78,8 @@
 }
 
 .post-content table {
-    width: auto !important;
+    width: fit-content !important;
+    max-width: 100%;
     margin: 2rem auto !important;
     border-collapse: collapse;
     border: none;
@@ -155,4 +156,119 @@ html[data-theme="dark"] h3 img[src$=".svg"] {
   font-variant: normal !important;
   letter-spacing: normal !important;
   padding: 0.5rem 1rem !important;
+}
+
+/* Language switcher (layouts/_partials/header.html) */
+.lang-menu .lang-current {
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 0 0.4rem;
+    text-decoration: underline;
+    text-underline-offset: 0.3rem;
+    text-decoration-thickness: 2px;
+}
+
+.lang-menu .lang-sep {
+    color: var(--secondary);
+}
+
+/* Small screens: EN · PL · RU becomes a dropdown so it fits next to the site title. */
+.lang-dropdown {
+    display: none !important;
+}
+
+@media screen and (max-width: 500px) {
+    .lang-menu {
+        display: none !important;
+    }
+
+    .lang-dropdown {
+        display: inline-flex !important;
+        position: relative;
+    }
+
+    /* Save width so the switches fit beside the title. */
+    .logo-switches .theme-toggle {
+        padding: 0 0.2rem;
+    }
+
+    /* If they still wrap (very narrow phones), keep the wrapped row compact:
+       PaperMod gives every header row the full --header-height line-height. */
+    .logo-switches {
+        min-height: auto;
+        line-height: 2.2rem;
+    }
+
+    .lang-dropdown summary {
+        list-style: none;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 500;
+        padding: 0 0.2rem;
+    }
+
+    .lang-dropdown summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .lang-dropdown summary::after {
+        content: " ▾";
+        color: var(--secondary);
+    }
+
+    .lang-dropdown ul {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        z-index: 10;
+        margin: 0;
+        padding: 0.25rem 0;
+        list-style: none;
+        line-height: 2.4rem;
+        white-space: nowrap;
+        background: var(--entry);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+    }
+
+    .lang-dropdown ul a {
+        display: block;
+        padding: 0 0.9rem;
+        font-size: 1rem;
+    }
+}
+
+/* Very narrow phones: drop the | separator too. */
+@media screen and (max-width: 400px) {
+    .logo-switches .nav-sep {
+        display: none;
+    }
+
+    /* Tighter gaps so title + toggle + dropdown fit at 375px (iPhone SE). */
+    .logo {
+        column-gap: 0.3rem;
+    }
+
+    .logo-switches {
+        gap: 0.15rem;
+    }
+}
+
+/* Below iPhone SE width (e.g. 360px Android): no room for both, so drop the
+   theme toggle and keep only the language dropdown beside the title. */
+@media screen and (max-width: 370px) {
+    .logo-switches .theme-toggle {
+        display: none;
+    }
+}
+
+/* Small screens: pin the switches to the right edge of the title row. */
+@media screen and (max-width: 500px) {
+    .logo {
+        flex: 1 1 100%;
+    }
+
+    .logo-switches {
+        margin-left: auto;
+    }
 }

@@ -1,13 +1,12 @@
 baseURL: https://coffee.qwrtln.nl/
-locale: en-us
 title: Specialty Coffee Journey
 theme: ["PaperMod"]
 
+defaultContentLanguage: en
+defaultContentLanguageInSubdir: false
+
 params:
   hideAuthor: true
-  homeInfoParams:
-   Title: A Coffee Journey Chronicle
-   Content: Cataloging coffee beans and their roasters, along with truly exceptional café discoveries, all documented since 2020.
 
   mainSections: ["coffee", "cafes"]
 
@@ -22,28 +21,52 @@ params:
 
   comments: true
 
-menu:
- main:
-   - identifier: coffee
-     name: Coffee
-     url: /coffee/
-     weight: 10
-   - identifier: cafes
-     name: Cafés
-     url: /cafes/
-     weight: 20
-   - identifier: tags
-     name: Tags
-     url: /tags/
-     weight: 30
-   - identifier: search
-     name: Search
-     url: /search/
-     weight: 40
-   - identifier: About
-     name: About
-     url: /about/
-     weight: 50
+languages:
+  en:
+    weight: 1
+    label: English
+    locale: en-us
+    params:
+      homeInfoParams:
+        Title: A Coffee Journey Chronicle
+        Content: Cataloging coffee beans and their roasters, along with truly exceptional café discoveries, all documented since 2020.
+    menus:
+      main:
+        - { identifier: coffee, name: Coffee, url: /coffee/, weight: 10 }
+        - { identifier: cafes, name: Cafés, url: /cafes/, weight: 20 }
+        - { identifier: tags, name: Tags, url: /tags/, weight: 30 }
+        - { identifier: search, name: Search, url: /search/, weight: 40 }
+        - { identifier: About, name: About, url: /about/, weight: 50 }
+  pl:
+    weight: 2
+    label: Polski
+    locale: pl-pl
+    params:
+      homeInfoParams:
+        Title: A Coffee Journey Chronicle
+        Content: Katalog kaw, palarni i wyjątkowych kawiarni – od 2020 roku.
+    menus:
+      main:
+        - { identifier: coffee, name: Kawa, url: /coffee/, weight: 10 }
+        - { identifier: cafes, name: Kawiarnie, url: /cafes/, weight: 20 }
+        - { identifier: tags, name: Tagi, url: /tags/, weight: 30 }
+        - { identifier: search, name: Szukaj, url: /search/, weight: 40 }
+        - { identifier: About, name: O stronie, url: /about/, weight: 50 }
+  ru:
+    weight: 3
+    label: Русский
+    locale: ru-ru
+    params:
+      homeInfoParams:
+        Title: A Coffee Journey Chronicle
+        Content: Каталог кофейных зёрен, обжарщиков, а также выдающихся кофеен — с 2020 года.
+    menus:
+      main:
+        - { identifier: coffee, name: Кофе, url: /coffee/, weight: 10 }
+        - { identifier: cafes, name: Кофейни, url: /cafes/, weight: 20 }
+        - { identifier: tags, name: Теги, url: /tags/, weight: 30 }
+        - { identifier: search, name: Поиск, url: /search/, weight: 40 }
+        - { identifier: About, name: О сайте, url: /about/, weight: 50 }
 
 outputs:
   home:

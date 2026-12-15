@@ -1,0 +1,14 @@
+---
+date: '2026-01-21'
+title: 'Lacava Kolumbia La Cabaña'
+tags: ["Poland", "Lacava", "Colombia", "Washed", "2026", "Chiroso"]
+cover:
+    image: /mini/2026/02a.webp
+translated_from: fb390db2ddb14ff482fff3518a8bdbd5f43fcb96
+---
+
+Zimą zwykle omijam tak owocowe kawy, ale ta była tak dobra, że opróżniłem paczkę w raptem dwa tygodnie.
+Najwyraźniej bez względu na sezonowe upodobania dobrze palona kawa i tak błyskawicznie ląduje w filiżance.
+
+![Lacava Colombia La Cabaña](/2026/02a.webp)
+![Lacava Colombia La Cabaña](/2026/02b.webp)

@@ -1,5 +1,8 @@
+// "" for English, "/pl" or "/ru" otherwise (layouts/_partials/extend_footer.html).
+const rotateLangPrefix = document.currentScript.dataset.langPrefix;
+
 document.addEventListener('DOMContentLoaded', () => {
-  if (!window.location.pathname.startsWith('/coffee/')) {
+  if (!window.location.pathname.startsWith(`${rotateLangPrefix}/coffee/`)) {
     return;
   }
   document.querySelectorAll('.post-content img').forEach((img, index) => {

@@ -1,16 +1,19 @@
+{{- /* Language prefix of this page: "" for English at the root, "/pl" or "/ru" otherwise. */}}
+{{ $langPrefix := strings.TrimSuffix "/" ("" | relLangURL) }}
+
 {{ with resources.Get "js/extended/lazyload.js" }}
     {{ $lazyjs := . | resources.Minify }}
-    <script src="{{ $lazyjs.RelPermalink }}"></script>
+    <script src="{{ $lazyjs.RelPermalink }}" data-loading-text="{{ i18n "loading_more_posts" }}"></script>
 {{ end }}
 
 {{ with resources.Get "js/extended/tierlist.js" }}
     {{ $tierjs := . | resources.Minify }}
-    <script src="{{ $tierjs.RelPermalink }}"></script>
+    <script src="{{ $tierjs.RelPermalink }}" data-lang-prefix="{{ $langPrefix }}"></script>
 {{ end }}
 
 {{ with resources.Get "js/extended/image-rotate.js" }}
     {{ $imagerotate := . | resources.Minify }}
-    <script src="{{ $imagerotate.RelPermalink }}"></script>
+    <script src="{{ $imagerotate.RelPermalink }}" data-lang-prefix="{{ $langPrefix }}"></script>
 {{ end }}
 
 {{ with resources.Get "js/extended/simpleanalytics.js" }}

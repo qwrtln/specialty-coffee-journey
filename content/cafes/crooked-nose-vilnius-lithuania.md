@@ -7,9 +7,9 @@ cover:
 tags: ['Crooked Nose']
 ---
 
-Update: this café closed shortly after our visit.
-The owners wanted to focus their efforts on coffee roasting.
-The rest of the text remains for historical reasons.
+_Update: this café closed shortly after our visit._
+_The owners wanted to focus their efforts on coffee roasting._
+_The rest of the text remains for historical reasons._
 
 This is not your typical café - it's a departure from conventional expectations.
 Stepping inside feels like entering a meditative sanctuary.

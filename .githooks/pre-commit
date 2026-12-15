@@ -1,0 +1,3 @@
+#!/bin/sh
+# Blocks the commit when a PL/RU translation is stale or a term title is missing.
+exec "$(git rev-parse --show-toplevel)/scripts/check-translations"

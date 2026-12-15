@@ -1,3 +1,6 @@
+// The template renders the localized text into data-loading-text (layouts/_partials/extend_footer.html).
+const loadingText = document.currentScript.dataset.loadingText;
+
 document.addEventListener('DOMContentLoaded', () => {
   const postEntry = document.querySelector('.post-entry');
   if (!postEntry) return;
@@ -13,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const loadingIndicator = document.createElement('div');
   loadingIndicator.className = 'loading-indicator';
-  loadingIndicator.textContent = 'Loading more posts...';
+  loadingIndicator.textContent = loadingText;
   loadingIndicator.style.display = 'none';
   postContainer.parentNode.insertBefore(loadingIndicator, postContainer.nextSibling);
 
