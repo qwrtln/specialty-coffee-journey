@@ -85,7 +85,7 @@ Kiedy więc połączysz świetnie wyszkolonych baristów, metodyczne techniki pa
 |Niewielki, acz sprawiający wrażenie przestronnego lokal. Mieści sporo klientów.|
 
 Wychodząc, pochwaliliśmy obsługę.
-Zakładając, że możemy jeszcze wrócić, powiedzieli nam, że w środy i czwartki lokal jest zamknięty, co jest dość nietypowe.
-Ale dobrze, że tak wykwalifikowani profesjonaliści dostają tyle dni wolnych, co większość ludzi w innych zawodach.
+Zakładając, że jeszcze wrócimy, powiedzieli nam, że w środy i czwartki lokal jest zamknięty, co jest dość nietypowe.
+Ale dobrze, że tak wykwalifikowani profesjonaliści dostają tyle dni wolnych co większość ludzi w innych zawodach.
 
 Nasuwa się pytanie: czy musisz pojechać do jednego z najbogatszych krajów świata po takie kawowe wrażenia?
