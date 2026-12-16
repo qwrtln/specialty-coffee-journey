@@ -43,7 +43,7 @@ languages:
     locale: pl-pl
     params:
       homeInfoParams:
-        Title: A Coffee Journey Chronicle
+        Title: Polska Kronika Kawowa
         Content: Katalog kaw, palarni i wyjątkowych kawiarni – od 2020 roku.
     menus:
       main:
@@ -58,7 +58,7 @@ languages:
     locale: ru-ru
     params:
       homeInfoParams:
-        Title: A Coffee Journey Chronicle
+        Title: Хроника кофейных странствий
         Content: Каталог кофейных зёрен, обжарщиков, а также выдающихся кофеен — с 2020 года.
     menus:
       main:
