@@ -3,7 +3,7 @@ date: '2026-12-12'
 title: 'Cavi Cafe – Kraków, Polska'
 cover:
     image: /mini/cafes/cavi.webp
-translated_from: 71e2857458ea87463688881bc8527324a30f1595
+translated_from: 5b41d3fa01416169324abf6c48a2b5f8ab2c36cf
 ---
 
 Chyba każdemu się marzy własny gramofon, puszczanie analogowej muzyki i relaks w takt trzasku winyli w długie, zimowe wieczory?
@@ -12,6 +12,8 @@ A gdyby tak korzystać z tego jak z usługi?
 Za cenę kawy, ciasta albo obu naraz?
 Cavi Cafe w Krakowie działa dokładnie w taki sposób.
 Zamów, usiądź wygodnie w fotelu i poproś obsługę o puszczenie ulubionego albumu (o ile ktoś nie poprosił zaraz przed tobą, ale mnie się to jeszcze nie przytrafiło).
+
+Zdjęcia dzięki uprzejmości i talentom [Tomasza Wiecha](https://familyissueswg.blogspot.com/).
 
 |![Cavi Cafe](/cafes/cavi-21.webp)|
 |:---:|

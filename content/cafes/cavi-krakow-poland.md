@@ -12,6 +12,8 @@ For just the price of your favourite pour-over, or a pastry, or both?
 At Cavi Cafe, you can do just that.
 Place your order, relax in an armchair, and ask the staff to play a record of your choice, provided nobody else has asked just before you (personally, it has never happened to me).
 
+Photographs thanks to the courtesy and talents of [Tomasz Wiech](https://familyissueswg.blogspot.com/).
+
 |![Cavi Cafe](/cafes/cavi-21.webp)|
 |:---:|
 |The audio setup is rather basic, but the record collection is impressive. You can browse it [on Discogs](https://www.discogs.com/user/cavicafe/collection).|
