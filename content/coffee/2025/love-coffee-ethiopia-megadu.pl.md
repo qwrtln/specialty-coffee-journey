@@ -8,11 +8,11 @@ cover:
 translated_from: de4f38238b250173ff78c6d1efb4bc20aae90cdf
 ---
 
-Czasem szczęśliwy przypadek każe ci przemyśleć życiowe wybory.
-Tę paczkę kupiłem w kawiarni, na którą trafiłem przypadkiem podczas wyjazdu za granicę. Akurat odbywał się tam cupping.
-Za radą palarni, która go prowadziła, obniżyłem temperaturę parzenia wszystkich kaw z 96 do 95 °C.
-Do tego, parząc jedną filiżankę w Aeropressie, dolewam teraz do gotowego naparu około 10 % więcej wody.
-Zyskuję w ten sposób łyk albo dwa, a kawa za każdym razem smakuje lepiej.
+Czasami życiowe wybory są dziełem szczęśliwego przypadku.
+Akurat byłem w kawiarni za granicą, a w niej był cupping.
+Za radą palarni, która go organizowała, obniżyłem domyślną temperaturę parzenia wszystkich kaw z 96 do 95 °C.
+Dodatkowo, parząc jedną porcję w Aeropressie, wlewam ok. 10 % więcej wody.
+Teraz cieszę się nie tylko lepszym smakiem, ale i łykiem albo dwoma więcej.
 
 ![Love Coffee Ethiopia Megadu](/2025/11a.webp)
 ![Love Coffee Ethiopia Megadu](/2025/11b.webp)

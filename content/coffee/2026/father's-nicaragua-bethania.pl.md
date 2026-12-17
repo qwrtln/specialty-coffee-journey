@@ -11,14 +11,13 @@ Polując na zestaw degustacyjny [The Fermentation Project](https://www.thefermen
 Do zamówienia dorzuciłem też tę kawę.
 
 Miałem spore zapasy, więc zaparzyłem mniej więcej 2/3 paczki, a potem przez jakiś miesiąc jej nie ruszałem.
-Kiedy do niej wróciłem, zauważyłem coś, co zdarza się od czasu do czasu, a czego nie umiem wyjaśnić: 2–6 tygodni po paleniu kawa smakuje tak sobie.
+Kiedy do niej wróciłem, zaobserwowałem coś, co zdarza się od czasu do czasu, a nie potrafię tego wyjaśnić: 2–6 tygodni po paleniu kawa smakuje poprawnie.
 Ale kiedy odleży się do mniej więcej 10–12 tygodni po paleniu, smak robi się fenomenalny.
-W ostatniej porcji bardzo wyraźnie wybiły się nuty białej herbaty (choć przy dość ciężkim body).
-Aż było mi smutno, że zostało już tak niewiele naparów.
+Przy ostatnich parzeniach wybijały się nuty białej herbaty (choć przy dość ciężkim body).
+Aż smutno się zrobiło, że już niewiele zaparzę.
 
-Trzeba by to zbadać: skąd tak wyraźna poprawa smaku, kiedy kawa wchodzi w okno 10–12 tygodni?
-To przecież grubo po standardowym czasie, w którym ulatnia się większość CO₂.
-Z drugiej strony według [Scotta Rao](https://www.scottrao.com/blog/restingbeans) nie ma tu żadnej uniwersalnej reguły.
+Jak to zbadać? Skąd tak wyraźna poprawa smaku, kiedy kawa leży już 10–12 tygodni?
+To długo po czasie, w którym ulatnia się większość CO₂, choć według [Scotta Rao](https://www.scottrao.com/blog/restingbeans) nie ma tu złotej zasady.
 
 ![Father's Nicaragua Bethania](/2026/13a.webp)
 ![Father's Nicaragua Bethania](/2026/13b.webp)

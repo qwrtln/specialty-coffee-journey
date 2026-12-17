@@ -7,7 +7,7 @@ cover:
 translated_from: 733cf31dc6829b80118bab39b5399a26ac50a466
 ---
 
-Kolejna nieoczywista kolumbijska kawa od nietuzinkowej palarni.
+Kolejna nieoczywista kolumbijska kawa od niezwykłej palarni.
 
 Zaraz po otwarciu paczki aromat przypominał owocową gumę do żucia.
 Trudno mi uwierzyć, że taki zapach da się uzyskać samą obróbką naturalną.

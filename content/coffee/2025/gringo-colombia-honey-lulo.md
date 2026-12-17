@@ -8,7 +8,7 @@ cover:
 ---
 
 Although the bag suggests the roastery is very serious about their craft, I couldn't say it was an enjoyable experience.
-The experimental processing method (fermenting with the lulo fruit) might have introduced non-coffee-specific flavors, which I consider a downside.
+The experimental processing method (fermenting with the [lulo](https://en.wikipedia.org/wiki/Solanum_quitoense) fruit) might have introduced non-coffee-specific flavors, which I consider a downside.
 
 ![Gringo Colombia Honey Lulo](/2025/04a.jpg)
 ![Gringo Colombia Honey Lulo](/2025/04b.jpg)

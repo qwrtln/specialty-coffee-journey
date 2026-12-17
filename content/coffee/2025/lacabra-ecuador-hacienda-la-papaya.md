@@ -14,7 +14,7 @@ During blind testing in cupping ceremonies with my friends — hosted 3 times wi
 Surprisingly few roasters put as much attention into the design of their packaging.
 Scandinavians truly excel on that front.
 
-![La Cabra Rwanda Shyira](/2025/14a.webp)
-![La Cabra Rwanda Shyira](/2025/14b.webp)
-![La Cabra Rwanda Shyira](/2025/12c.webp)
-![La Cabra Rwanda Shyira](/2025/12d.webp)
+![La Cabra Ecuador Hacienda La Papaya](/2025/14a.webp)
+![La Cabra Ecuador Hacienda La Papaya](/2025/14b.webp)
+![La Cabra Ecuador Hacienda La Papaya](/2025/12c.webp)
+![La Cabra Ecuador Hacienda La Papaya](/2025/12d.webp)

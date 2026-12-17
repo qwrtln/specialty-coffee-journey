@@ -8,8 +8,8 @@ cover:
 translated_from: 8c3d026b53d86be2031591e60575aef18b82bc3e
 ---
 
-Pierwsze podejście do nowej palarni to zawsze trochę stresu.
-To wszechstronna kawa uniwersalna, która jako codzienny napar powinna przypaść do gustu szerokiemu gronu.
+Pierwsze podejście do nowej palarni to zawsze ryzyko i niepewność.
+Niniejsza kawa świetnie się sprawdziła jako codzienny przelew. Powinna przypaść do gustu szerokiemu gronu.
 
 ![Bracia Ziółkowscy Ethiopia Gatta](/2025/05a.webp)
 ![Bracia Ziółkowscy Ethiopia Gatta](/2025/05b.webp)

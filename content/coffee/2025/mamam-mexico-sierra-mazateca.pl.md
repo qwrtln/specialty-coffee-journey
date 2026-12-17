@@ -8,14 +8,13 @@ cover:
 translated_from: c0991beaf1e146c6cdfb37f23188fe8153e32b65
 ---
 
-Sam projekt paczki zasługuje na uwagę.
-Zamiast naklejki czy nadruku jest na niej designerska metka, taka jak na ubraniach.
-Bardzo kreatywne i nieszablonowe podejście.
+Sam projekt paczki jest dość nietypowy.
+Zamiast naklejki czy nadruku jest metka jak na ubraniach – kreatywne podejście.
 
 Smakowo ta kawa również nie zawodzi pod żadnym względem.
-Nie powiem, że wyczułem morwę (choć świeżej nigdy nie jadłem), ale grejpfrut i mirabelka dawały o sobie znać.
+Nie powiem, że wyczułem owoce morwy (choć świeżych nigdy nie jadłem), ale grejpfrut i mirabelka były bardzo wyraźne.
 
-Kawę z Meksyku też niełatwo dostać tam, gdzie mieszkam.
+Kawa z Meksyku nieczęsto się u nas trafia.
 
 ![Mamam Mexico Sierra Mazateca](/2025/06a.webp)
 ![Mamam Mexico Sierra Mazateca](/2025/06b.webp)

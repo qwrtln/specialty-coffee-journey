@@ -9,7 +9,7 @@ translated_from: 3199836642d1b689aa3210892d5e5cfc8360fb0f
 ---
 
 Kolor etykiety idealnie oddaje charakter tej kawy.
-Jest słodka, z nutą kwaskowatości. W sam raz dla odważnych podniebień.
+Połysk i zieleń są jak alegoria słodyczy i delikatnej kwaskowatości. Coś dla odważnych podniebień.
 
 ![Kaffa Nicaragua Fruity & Floral](/2025/02a.jpg)
 ![Kaffa Nicaragua Fruity & Floral](/2025/02b.jpg)

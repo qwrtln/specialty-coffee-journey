@@ -8,8 +8,8 @@ cover:
 translated_from: f22d553a1fac06e929ccb3daa739c2aa7a71dd5f
 ---
 
-На фоне остальных кофе от Drop Coffee у этого вкус гораздо тоньше и заметно менее выразительный.
-Заваривайте на свой страх и риск.
+На фоне остальных кофе от Drop Coffee у этого более тонкий вкус.
+Закупайтесь на свой страх и риск.
 
 ![Drop Coffee Ethiopia Hunkute](/2024/12a.jpg)
 ![Drop Coffee Ethiopia Hunkute](/2024/12b.jpg)
