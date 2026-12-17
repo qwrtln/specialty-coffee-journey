@@ -16,3 +16,7 @@ To get notifications about new posts, use the [RSS feed](/index.xml). If you'd l
 There is also my personal [tier list](/roaster-tier-list) of roasters.
 
 This website doesn't use cookies.
+
+Disclaimer: All posts are written by hand in English.
+Translations are done with the help of LLMs.
+I review the Polish translations with ease, the Russian ones with great difficulty.

@@ -4,7 +4,7 @@ comments: false
 build:
   render: always
   list: false
-translated_from: 9f4946039f9162df7c4c9fbdbb87cf64bfd72d42
+translated_from: 8206d94710d3561b546d84967b266e231e940910
 ---
 ### ![](/icons/coffee-cup.svg) Cześć, jestem Andrzej, kawowy hobbysta. Moja podróż kawowa:
  - Zaznajomiony ze światem specialty w 2012
@@ -17,3 +17,7 @@ Nowe wpisy możesz śledzić [kanałem RSS](/pl/index.xml). Aby się ze mną sko
 Jest tu też moja osobista [tier lista](/pl/roaster-tier-list) palarni.
 
 Ta strona nie używa plików cookie.
+
+Wszystkie wpisy piszę samodzielnie po angielsku.
+Tłumaczenia powstają z pomocą LLM-ów.
+Sprawdzanie polskich tłumaczeń przychodzi mi z łatwością, rosyjskich z wielkim trudem.
