@@ -1,0 +1,11 @@
+{{- /* Map pages of the tags in category order, one per category with `map: true`: content/tags-map-<category>.md. Returns a list of dict category, page. */ -}}
+{{- $maps := slice }}
+{{- range where (partialCached "tag-categories.html" . site.Language.Lang) "map" true }}
+    {{- $category := . }}
+    {{- with site.GetPage (printf "/tags-map-%s" $category.id) }}
+        {{- $maps = $maps | append (dict "category" $category "page" .) }}
+    {{- else }}
+        {{- errorf "category %q has map: true but no content/tags-map-%s.md" $category.id $category.id }}
+    {{- end }}
+{{- end }}
+{{- return $maps }}

@@ -1,0 +1,21 @@
+{{- define "main" }}
+<header class="page-header">
+    <h1>{{ .Title }}</h1>
+</header>
+
+{{ partial "tags-views.html" . }}
+
+{{- $varietal := index (where (partialCached "tag-categories.html" . site.Language.Lang) "id" "varietal") 0 }}
+<div class="tags-tree">
+    <div class="full-bleed">
+    {{ partial "varietal-tree.html" (dict "tags" $varietal.tags "lang" site.Language.Lang) }}
+    </div>
+    <div class="map-legend">
+        {{- partial "bin-legend.html" }}
+        <span class="map-legend-item"><svg class="legend-line" width="28" height="8" aria-hidden="true"><path d="M1,4 H27" class="uncertain"/></svg>{{ i18n "tree_uncertain" }}</span>
+        <span class="map-legend-item"><span class="legend-ancestor"></span>{{ i18n "tree_ancestor" }}</span>
+    </div>
+</div>
+
+{{ partial "page-assets.html" (slice "css/world-map.css" "css/tags.css" "js/extended/tags-tree.js") }}
+{{- end }}

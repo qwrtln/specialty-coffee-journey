@@ -1,5 +1,5 @@
 ---
-title: "Cafés on a map"
+title: "Cafés"
 layout: cafes-map
 build:
   list: never

@@ -1,7 +1,8 @@
-/* World maps on /tags/ and /cafes/map/. */
+/* World maps on /tags/map/ and /cafes/map/, colors also on /tags/tree/. */
 
 /* Darker = more posts, both themes. */
-.terms-view,
+.tags-map,
+.tags-tree,
 .cafe-map {
     --map-land: #e8e8e8;
     --map-bin-1: #d9b98c;
@@ -10,7 +11,8 @@
     --map-bin-4: #6b4126;
     --map-bin-5: #3b2213;
 }
-[data-theme="dark"] .terms-view,
+[data-theme="dark"] .tags-map,
+[data-theme="dark"] .tags-tree,
 [data-theme="dark"] .cafe-map {
     --map-land: #2a2b2e;
     --map-bin-1: #e8d0ac;

@@ -1,0 +1,9 @@
+{{- /* Links between the views of the tags: list (/tags/), maps (/tags/map/...), tree (/tags/tree/). Context: the current page. */ -}}
+{{- $page := . }}
+{{- $list := site.GetPage "/tags" }}
+{{- $maps := partialCached "tags-map-pages.html" . site.Language.Lang }}
+{{- $tree := site.GetPage "/tags-tree" }}
+{{- partial "view-switch.html" (dict "label" (i18n "tags_view") "views" (slice
+    (dict "page" $list "label" (i18n "tags_view_list") "current" (eq $page $list))
+    (dict "page" (index $maps 0).page "label" (i18n "tags_view_map") "current" (in (apply $maps "index" "." "page") $page))
+    (dict "page" $tree "label" (i18n "tags_view_tree") "current" (eq $page $tree)))) }}

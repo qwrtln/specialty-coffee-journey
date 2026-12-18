@@ -1,4 +1,4 @@
-/* /tags/ page. */
+/* /tags/, /tags/map/ and /tags/tree/ pages. */
 .tag-category {
     margin-bottom: 2rem;
 }
@@ -19,44 +19,23 @@
     border-radius: 8px;
     overflow: hidden;
 }
-.view-switch input {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-}
-.view-switch label {
+.view-switch a {
     padding: 0.35rem 1rem;
     font-size: 0.9rem;
     color: var(--secondary);
-    cursor: pointer;
 }
-.view-switch label + input + label {
+.view-switch a + a {
     border-left: 1px solid var(--border);
 }
-.view-switch input:checked + label {
+.view-switch a[aria-current] {
     background: var(--tertiary);
     color: var(--primary);
 }
-.view-switch input:focus-visible + label {
+.view-switch a:focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: -2px;
 }
 
-/* View radio buttons pick list, map or tree. */
-.tags-map,
-.tags-tree,
-.terms-view:has(#tags-view-map:checked) .terms-tags,
-.terms-view:has(#tags-view-tree:checked) .terms-tags {
-    display: none;
-}
-.terms-view:has(#tags-view-map:checked) .tags-map,
-.terms-view:has(#tags-view-tree:checked) .tags-tree {
-    display: block;
-}
-
-.map-layer {
-    display: none;
-}
 .bin-1 { fill: var(--map-bin-1); background: var(--map-bin-1); }
 .bin-2 { fill: var(--map-bin-2); background: var(--map-bin-2); }
 .bin-3 { fill: var(--map-bin-3); background: var(--map-bin-3); }

@@ -1,0 +1,13 @@
+{{- /* Tag categories of data/tag_categories.yaml in display order, each with its tags: name, title, count, permalink. */ -}}
+{{- $categories := slice }}
+{{- range $id, $category := hugo.Data.tag_categories.categories }}
+    {{- $tags := slice }}
+    {{- range $category.tags }}
+        {{- $tag := . }}
+        {{- with site.GetPage (printf "/tags/%s" $tag) }}
+            {{- $tags = $tags | append (dict "name" $tag "title" .Title "count" (len .Pages) "permalink" .RelPermalink) }}
+        {{- end }}
+    {{- end }}
+    {{- $categories = $categories | append (merge $category (dict "id" $id "tags" $tags)) }}
+{{- end }}
+{{- return sort $categories "order" }}

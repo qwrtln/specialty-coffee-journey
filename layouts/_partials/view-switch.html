@@ -1,0 +1,6 @@
+{{- /* Links between views. Context: dict label (aria label), views (list of dict page, label, current). */ -}}
+<nav class="view-switch" aria-label="{{ .label }}">
+{{- range .views }}
+    <a href="{{ .page.RelPermalink }}"{{ if .current }} aria-current="page"{{ end }}>{{ .label }}</a>
+{{- end }}
+</nav>
