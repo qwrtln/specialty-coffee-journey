@@ -1,0 +1,159 @@
+/* World maps on /tags/ and /cafes/map/. */
+
+/* Darker = more posts, both themes. */
+.terms-view,
+.cafe-map {
+    --map-land: #e8e8e8;
+    --map-bin-1: #d9b98c;
+    --map-bin-2: #c0935f;
+    --map-bin-3: #986640;
+    --map-bin-4: #6b4126;
+    --map-bin-5: #3b2213;
+}
+[data-theme="dark"] .terms-view,
+[data-theme="dark"] .cafe-map {
+    --map-land: #2a2b2e;
+    --map-bin-1: #e8d0ac;
+    --map-bin-2: #cfa673;
+    --map-bin-3: #a8774a;
+    --map-bin-4: #87552f;
+    --map-bin-5: #6e3f1e;
+}
+
+/* Full window width. */
+body:has(.full-bleed) {
+    overflow-x: clip;
+}
+.full-bleed {
+    position: relative;
+    left: 50%;
+    width: 100vw;
+    margin-left: -50vw;
+    padding: 0 var(--gap);
+    box-sizing: border-box;
+}
+.map-frame {
+    position: relative;
+    max-width: 1800px;
+    margin: 0 auto;
+}
+
+/* Fit window height minus --map-reserve, so the legend shows. */
+.world-map {
+    --map-reserve: 23rem;
+    display: block;
+    width: min(100%, max(20rem, (100svh - var(--map-reserve)) * var(--map-ratio)));
+    height: auto;
+    aspect-ratio: var(--map-ratio);
+    margin: 0 auto;
+    overflow: hidden;
+    touch-action: none;
+}
+.world-map.zoomed {
+    cursor: grab;
+}
+.world-map.dragging {
+    cursor: grabbing;
+}
+.world-map path {
+    stroke: var(--theme);
+    stroke-width: 0.5px;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+/* Inherited by the paths in the land svg file. */
+.map-base {
+    fill: var(--map-land);
+    stroke: var(--theme);
+    stroke-width: 0.5px;
+    stroke-linejoin: round;
+}
+
+.map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    color: var(--secondary);
+}
+.map-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+/* Café map. */
+.cafe-map .world-map {
+    /* No legend below. */
+    --map-reserve: 13rem;
+}
+.cafe-countries path {
+    fill: var(--map-bin-1);
+}
+.cafe-marker circle {
+    fill: var(--map-bin-4);
+    stroke: var(--theme);
+    stroke-width: 1.5px;
+    vector-effect: non-scaling-stroke;
+}
+/* Ring so it stands out on café countries. */
+.cafe-marker:hover circle,
+.cafe-marker:focus-visible circle,
+.cafe-marker.active circle {
+    fill: var(--map-bin-5);
+    stroke: var(--primary);
+}
+.cafe-marker:focus {
+    outline: none;
+}
+.cafe-card {
+    position: fixed;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 14rem;
+    padding: 0.5rem;
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--map-bin-3);
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgb(0 0 0 / 0.15);
+}
+.cafe-card[hidden] {
+    display: none;
+}
+.cafe-card-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    color: var(--primary);
+    font-size: 0.9rem;
+    line-height: 1.3;
+}
+.cafe-card-item img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 4px;
+    background: var(--map-land);
+}
+.cafe-card-item:hover span {
+    text-decoration: underline;
+}
+
+/* Phones: fill screen height and pan sideways. Last, to override the reserves above. */
+@media screen and (max-width: 600px) {
+    .world-map {
+        width: 100%;
+        /* Header wraps taller on phones. */
+        --map-reserve: 26rem;
+        height: max(20rem, 100svh - var(--map-reserve));
+        aspect-ratio: auto;
+    }
+    .cafe-map .world-map {
+        --map-reserve: 16rem;
+    }
+}

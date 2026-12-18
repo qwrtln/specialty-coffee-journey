@@ -1,6 +1,7 @@
 categories:
   origin:
     name: "Country of Origin"
+    map: true
     order: 1
     tags:
       - Bolivia
@@ -25,6 +26,7 @@ categories:
       - Yemen
   roasting:
     name: "Country of Roasting"
+    map: true
     order: 4
     tags:
       - Belarus

@@ -1,0 +1,8 @@
+{{- /* Per-page CSS and JS. js.Build bundles imports. */ -}}
+{{- range . }}
+    {{- if strings.HasSuffix . ".css" }}
+<link rel="stylesheet" href="{{ (resources.Get . | resources.Minify).RelPermalink }}">
+    {{- else }}
+<script src="{{ (resources.Get . | js.Build (dict "minify" true)).RelPermalink }}"></script>
+    {{- end }}
+{{- end }}

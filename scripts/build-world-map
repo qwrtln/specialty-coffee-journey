@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""Build data/world_map.json: one SVG path per country, keyed by English name (= tag).
+
+Usage: scripts/build-world-map [countries-50m.json]  (default: download world-atlas@2)
+1:50m, not 1:110m: keeps small islands (Rhodes, Canaries).
+"""
+
+import json
+import math
+import sys
+import urllib.request
+from pathlib import Path
+
+SOURCE_URL = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json"
+OUTPUT = Path(__file__).resolve().parent.parent / "data" / "world_map.json"
+WIDTH = 960
+SKIP = {"Antarctica"}
+# Pixels at WIDTH. Larger makes islands angular at 12x zoom.
+TOLERANCE = 0.15
+
+
+def natural_earth(lon, lat):
+    # Keep in step with layouts/_partials/world-map-point.html.
+    lam, phi = math.radians(lon), math.radians(lat)
+    phi2 = phi * phi
+    phi4 = phi2 * phi2
+    x = lam * (0.8707 - 0.131979 * phi2 + phi4 * (-0.013791 + phi4 * (0.003971 * phi2 - 0.001529 * phi4)))
+    y = phi * (1.007226 + phi2 * (0.015085 + phi4 * (-0.044475 + 0.028874 * phi2 - 0.005916 * phi4)))
+    return x, -y
+
+
+def decode_arcs(topo):
+    (sx, sy), (tx, ty) = topo["transform"]["scale"], topo["transform"]["translate"]
+    arcs = []
+    for arc in topo["arcs"]:
+        x = y = 0
+        points = []
+        for dx, dy in arc:
+            x += dx
+            y += dy
+            points.append((x * sx + tx, y * sy + ty))
+        arcs.append(points)
+    return arcs
+
+
+def simplify(points, tolerance):
+    """Douglas-Peucker. Keeps both ends, so shared borders still meet."""
+    if len(points) < 3:
+        return points
+    proj = [natural_earth(lon, lat) for lon, lat in points]
+    keep = [False] * len(points)
+    keep[0] = keep[-1] = True
+    stack = [(0, len(points) - 1)]
+    while stack:
+        i, j = stack.pop()
+        (ax, ay), (bx, by) = proj[i], proj[j]
+        dx, dy = bx - ax, by - ay
+        length = math.hypot(dx, dy)
+        best, index = 0, None
+        for k in range(i + 1, j):
+            px, py = proj[k]
+            # Closed arc (island): no chord, use distance to its end.
+            d = abs(dy * (px - ax) - dx * (py - ay)) / length if length else math.hypot(px - ax, py - ay)
+            if d > best:
+                best, index = d, k
+        if index is not None and best > tolerance:
+            keep[index] = True
+            stack += [(i, index), (index, j)]
+    return [p for p, k in zip(points, keep) if k]
+
+
+def ring(indices, arcs):
+    points = []
+    for i in indices:
+        arc = arcs[i] if i >= 0 else arcs[~i][::-1]
+        points.extend(arc if not points else arc[1:])
+    return points
+
+
+def split_at_antimeridian(points):
+    """Cut a ring at 180° (Russia, Fiji), so no edge spans the map."""
+    jumps = [i for i in range(len(points) - 1) if abs(points[i + 1][0] - points[i][0]) > 180]
+    if not jumps:
+        return [points]
+    start = jumps[0] + 1
+    rotated = points[start:-1] + points[:start]
+    pieces, piece = [], []
+    for a, b in zip(rotated, rotated[1:] + rotated[:1]):
+        piece.append(a)
+        if abs(b[0] - a[0]) > 180:
+            seam = 180 if a[0] > 0 else -180
+            b_lon = b[0] + (360 if seam > 0 else -360)
+            # Points can lie on the seam itself, at 180° and then -180°.
+            lat = a[1] if b_lon == a[0] else a[1] + (b[1] - a[1]) * (seam - a[0]) / (b_lon - a[0])
+            piece.append((seam, lat))
+            pieces.append(piece)
+            piece = [(-seam, lat)]
+    return pieces
+
+
+def main():
+    if len(sys.argv) > 1:
+        topo = json.loads(Path(sys.argv[1]).read_text())
+    else:
+        with urllib.request.urlopen(SOURCE_URL) as response:
+            topo = json.load(response)
+
+    unit = WIDTH / (2 * natural_earth(180, 0)[0])
+    arcs = [simplify(a, TOLERANCE / unit) for a in decode_arcs(topo)]
+    shapes = {}
+    for geometry in topo["objects"]["countries"]["geometries"]:
+        name = geometry["properties"]["name"]
+        if name in SKIP:
+            continue
+        if geometry["type"] == "Polygon":
+            polygons = [geometry["arcs"]]
+        elif geometry["type"] == "MultiPolygon":
+            polygons = geometry["arcs"]
+        else:
+            continue
+        rings = [
+            [natural_earth(lon, lat) for lon, lat in piece]
+            for polygon in polygons
+            for r in polygon
+            for piece in split_at_antimeridian(ring(r, arcs))
+        ]
+        shapes[name] = rings
+
+    xs = [x for rings in shapes.values() for r in rings for x, _ in r]
+    ys = [y for rings in shapes.values() for r in rings for _, y in r]
+    scale = WIDTH / (max(xs) - min(xs))
+    x0, y0 = min(xs), min(ys)
+    height = round((max(ys) - y0) * scale)
+
+    def path(rings):
+        parts = []
+        for r in rings:
+            coords = [(round((x - x0) * scale, 1), round((y - y0) * scale, 1)) for x, y in r]
+            deduped = [c for i, c in enumerate(coords) if i == 0 or c != coords[i - 1]]
+            if len(deduped) < 3:
+                continue
+            (x, y), rest = deduped[0], deduped[1:]
+            steps = []
+            for nx, ny in rest:
+                steps.append(f"{round(nx - x, 1):g},{round(ny - y, 1):g}")
+                x, y = nx, ny
+            parts.append(f"M{deduped[0][0]:g},{deduped[0][1]:g}l" + " ".join(steps) + "z")
+        return "".join(parts)
+
+    countries = {name: d for name, rings in sorted(shapes.items()) if (d := path(rings))}
+    OUTPUT.write_text(json.dumps({"width": WIDTH, "height": height, "x0": x0, "y0": y0, "scale": scale, "countries": countries}, ensure_ascii=False) + "\n")
+    print(f"Wrote {len(countries)} countries to {OUTPUT}")
+
+
+if __name__ == "__main__":
+    main()

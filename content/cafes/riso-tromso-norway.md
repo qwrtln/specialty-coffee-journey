@@ -2,6 +2,8 @@
 date: '2021-12-29'
 draft: false
 title: 'Risø - Tromsø, Norway'
+coordinates: [69.6492, 18.9553]
+country: Norway
 cover:
     image: /mini/cafes/riso.webp
 ---

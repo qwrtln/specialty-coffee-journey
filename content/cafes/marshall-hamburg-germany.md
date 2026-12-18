@@ -2,6 +2,8 @@
 date: '2023-10-13'
 draft: false
 title: 'Marshall Street Coffee - Hamburg, Germany'
+coordinates: [53.5511, 9.9937]
+country: Germany
 cover:
     image: /mini/cafes/marshall-1.webp
 ---

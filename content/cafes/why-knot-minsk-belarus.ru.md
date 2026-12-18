@@ -4,7 +4,7 @@ draft: false
 title: 'Why Knot — Минск, Беларусь'
 cover:
     image: /mini/cafes/why-knot.webp
-translated_from: 33f9068c2246a47d9e7ec5a0cb971d5d33051264
+translated_from: 8d7b4c76dbc1f5f0f5c65438c625fc5574825c6c
 ---
 
 Местные обещали отвести меня в лучшую кофейню города, так что ожидания были высокие.

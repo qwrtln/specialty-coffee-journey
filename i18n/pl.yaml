@@ -37,3 +37,17 @@
 # Native share button (layouts/_partials/share_icons.html)
 - id: share_native
   translation: "Udostępnij"
+
+# Tags page views
+- id: tags_view
+  translation: "Widok"
+- id: tags_view_list
+  translation: "Lista"
+- id: tags_view_map
+  translation: "Mapa"
+- id: tags_view_tree
+  translation: "Drzewo genealogiczne"
+- id: tree_uncertain
+  translation: "Niepewne pochodzenie"
+- id: tree_ancestor
+  translation: "Przodek, nie tag"

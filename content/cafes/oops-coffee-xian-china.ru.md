@@ -4,7 +4,7 @@ draft: false
 title: 'Oops Coffee — Сиань, Китай'
 cover:
     image: /mini/cafes/oops-coffee.webp
-translated_from: d71ac6b2c704897d50e00827f9cc4d4473e04dbc
+translated_from: 3e952532e028dd3d2a73ee54681543dd5adcc35c
 ---
 
 Свернув с богемной улицы Шуюаньмэнь, вы увидите узкий проход, а в нём неприметный вход в кофейню.

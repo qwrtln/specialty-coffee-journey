@@ -1,0 +1,10 @@
+{{- /* Legend: "1", "2–3", ..., "16+". */ -}}
+{{- $bins := partial "tag-bins.html" }}
+{{- range $i, $from := $bins }}
+    {{- $label := printf "%d+" $from }}
+    {{- with index $bins (add $i 1) }}
+        {{- $to := sub . 1 }}
+        {{- $label = cond (eq $to $from) (string $from) (printf "%d–%d" $from $to) }}
+    {{- end }}
+        <span class="map-legend-item"><span class="map-swatch bin-{{ add $i 1 }}"></span>{{ $label }}</span>
+{{- end }}

@@ -1,10 +1,11 @@
 ---
 searchHidden: true
 comments: false
+disableShare: true
 build:
   render: always
   list: false
-translated_from: 8206d94710d3561b546d84967b266e231e940910
+translated_from: c0e89e3b15a4452d0be654f130491829692bdf6e
 ---
 ### ![](/icons/coffee-cup.svg) Cześć, jestem Andrzej, kawowy hobbysta. Moja podróż kawowa:
  - Zaznajomiony ze światem specialty w 2012

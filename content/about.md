@@ -1,6 +1,7 @@
 ---
 searchHidden: true
 comments: false
+disableShare: true
 build:
   render: always
   list: false

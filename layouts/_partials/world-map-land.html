@@ -1,0 +1,8 @@
+{{- /* Land in one cached file. Paths inherit fill and stroke from <use>; vector-effect does not inherit. */ -}}
+{{- $paths := slice }}
+{{- range hugo.Data.world_map.countries }}
+    {{- $paths = $paths | append (printf `<path d="%s" vector-effect="non-scaling-stroke"/>` .) }}
+{{- end }}
+{{- $svg := printf `<svg xmlns="http://www.w3.org/2000/svg"><g id="land">%s</g></svg>` (delimit $paths "") }}
+{{- $land := resources.FromString "maps/world-land.svg" $svg | resources.Minify | fingerprint }}
+<use class="map-base" href="{{ $land.RelPermalink }}#land"/>

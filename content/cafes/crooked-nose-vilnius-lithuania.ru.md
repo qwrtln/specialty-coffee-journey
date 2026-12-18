@@ -5,7 +5,7 @@ title: 'Crooked Nose & Coffee Stories — Вильнюс, Литва'
 cover:
     image: /mini/cafes/crooked-nose.webp
 tags: ['Crooked Nose']
-translated_from: 856a5518e38b4faa0b5813e5539ea12cd1a4669f
+translated_from: 8c46394911645f9b1db1e066a9792cb1dcf0f40c
 ---
 
 _Обновление: кофейня закрылась вскоре после нашего визита._

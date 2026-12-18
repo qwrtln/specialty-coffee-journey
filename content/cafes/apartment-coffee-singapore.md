@@ -1,6 +1,8 @@
 ---
 date: '2026-11-02'
 title: 'Apartment Coffee - Singapore'
+coordinates: [1.2903, 103.852]
+country: Singapore
 cover:
     image: /mini/cafes/apartment-coffee.webp
 ---

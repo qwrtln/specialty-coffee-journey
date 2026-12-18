@@ -37,3 +37,17 @@
 # Native share button (layouts/_partials/share_icons.html)
 - id: share_native
   translation: "Поделиться"
+
+# Tags page views
+- id: tags_view
+  translation: "Вид"
+- id: tags_view_list
+  translation: "Список"
+- id: tags_view_map
+  translation: "Карта"
+- id: tags_view_tree
+  translation: "Родословное древо"
+- id: tree_uncertain
+  translation: "Происхождение не подтверждено"
+- id: tree_ancestor
+  translation: "Предок, не тег"

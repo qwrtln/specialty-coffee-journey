@@ -4,7 +4,7 @@ draft: false
 title: 'Marshall Street Coffee — Гамбург, Германия'
 cover:
     image: /mini/cafes/marshall-1.webp
-translated_from: be1f25aa1597a29b628b33fa2ffcb61d7b22d40d
+translated_from: 55b28fce5bd6958d31597c568c3d46439f974c63
 ---
 
 Ещё ни в одной кофейне мне не приходилось бронировать столик.

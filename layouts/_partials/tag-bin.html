@@ -1,0 +1,4 @@
+{{- /* Color step for a post count. */ -}}
+{{- $bin := 0 }}
+{{- range partial "tag-bins.html" }}{{ if ge $ . }}{{ $bin = add $bin 1 }}{{ end }}{{ end }}
+{{- return $bin }}

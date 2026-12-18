@@ -4,7 +4,7 @@ draft: false
 title: 'La Escala – Santa Cruz de Tenerife, Hiszpania'
 cover:
     image: /mini/cafes/la-escala.webp
-translated_from: 510d5ab88fcef99c6d8e859be87f1aa44fc6ec1b
+translated_from: dd57def34b713a1708dfa159d349bc52649c5712
 ---
 
 Bardzo często kawa specialty to wskaźnik jakości.

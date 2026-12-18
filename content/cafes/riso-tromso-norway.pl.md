@@ -4,7 +4,7 @@ draft: false
 title: 'Risø – Tromsø, Norwegia'
 cover:
     image: /mini/cafes/riso.webp
-translated_from: db42db641785dda4205ab7bd19a3da3fd677b253
+translated_from: cad6438fcc04d0675538caee1c9344ed3d0a139e
 ---
 
 W zimowym półmroku za kołem podbiegunowym, i to w tak małym mieście jak Tromsø, nie spodziewałem się trafić na kawiarnię specialty.

@@ -4,7 +4,7 @@ draft: false
 title: 'Kaffa — Хельсинки, Финляндия'
 cover:
     image: /mini/cafes/kaffa-1.webp
-translated_from: 5a9595c632ad01ffe8dea16799d2daa5ea8a7aea
+translated_from: 8ec4625117937b4983f6631c0f20f9321e34fbbf
 ---
 
 Вход в кофейню необычный, его легко не заметить.

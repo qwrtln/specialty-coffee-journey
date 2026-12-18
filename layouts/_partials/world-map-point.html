@@ -1,0 +1,9 @@
+{{- /* [lat, lon] to [x, y]. Keep in step with scripts/build-world-map. */ -}}
+{{- $map := hugo.Data.world_map }}
+{{- $phi := mul (index . 0) (div math.Pi 180) }}
+{{- $lam := mul (index . 1) (div math.Pi 180) }}
+{{- $phi2 := mul $phi $phi }}
+{{- $phi4 := mul $phi2 $phi2 }}
+{{- $x := mul $lam (add (sub 0.8707 (mul 0.131979 $phi2)) (mul $phi4 (add -0.013791 (mul $phi4 (sub (mul 0.003971 $phi2) (mul 0.001529 $phi4)))))) }}
+{{- $y := mul -1 $phi (add 1.007226 (mul $phi2 (add 0.015085 (mul $phi4 (sub (add -0.044475 (mul 0.028874 $phi2)) (mul 0.005916 $phi4)))))) }}
+{{- return (slice (mul (sub $x $map.x0) $map.scale) (mul (sub $y $map.y0) $map.scale)) }}

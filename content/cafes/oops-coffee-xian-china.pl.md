@@ -4,7 +4,7 @@ draft: false
 title: 'Oops Coffee – Xi’an, Chiny'
 cover:
     image: /mini/cafes/oops-coffee.webp
-translated_from: d71ac6b2c704897d50e00827f9cc4d4473e04dbc
+translated_from: 3e952532e028dd3d2a73ee54681543dd5adcc35c
 ---
 
 Gdy zboczysz z artystycznej ulicy Shuyuanmen, trafisz na wąskie przejście, a w nim na niepozorne wejście do kawiarni.

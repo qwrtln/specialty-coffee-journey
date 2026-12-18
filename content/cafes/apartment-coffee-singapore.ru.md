@@ -3,7 +3,7 @@ date: '2026-11-02'
 title: 'Apartment Coffee — Сингапур'
 cover:
     image: /mini/cafes/apartment-coffee.webp
-translated_from: b47f062f23b4232e3f86d1d1aeb182755ddb87f8
+translated_from: 8d177c441ee1066c7e48ed12a3175c358bc9f343
 ---
 
 В кругах ценителей спешелти Apartment заработал себе солидную репутацию.

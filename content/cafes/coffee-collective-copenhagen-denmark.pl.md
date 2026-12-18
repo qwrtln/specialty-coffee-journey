@@ -4,7 +4,7 @@ draft: false
 title: 'Coffee Collective Jægersborggade – Kopenhaga, Dania'
 cover:
     image: /mini/cafes/coffee-collective.webp
-translated_from: eb045023158dfb8a8e9f7072bc544581bfb17d78
+translated_from: 9179646738199a2a95e2e47c2b518524bb1397fb
 ---
 
 W spokojnej okolicy poza centrum kawiarnia zajmuje lokal przypominający przestronne mieszkanie w starej kamienicy.

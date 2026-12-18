@@ -135,7 +135,8 @@ html[data-theme="dark"] h3 img[src$=".svg"] {
 }
 
 /* Style for internal links - small caps without underline */
-.post-content a[href^="/"] {
+.post-content a[href^="/"],
+.post-description a[href^="/"] {
   box-shadow: none;
   text-decoration: none;
   font-variant: small-caps;
@@ -146,7 +147,8 @@ html[data-theme="dark"] h3 img[src$=".svg"] {
   transition: background-color 0.3s ease;
 }
 
-.post-content a[href^="/"]:hover {
+.post-content a[href^="/"]:hover,
+.post-description a[href^="/"]:hover {
   background-color: rgba(217, 119, 6, 0.11); /* Subtle orange tint */
   box-shadow: none;
 }
@@ -187,7 +189,11 @@ html[data-theme="dark"] h3 img[src$=".svg"] {
         position: relative;
     }
 
-    /* Save width so the switches fit beside the title. */
+    /* No | separator, so switches fit beside the title (Firefox wrapped at 414px). */
+    .logo-switches .nav-sep {
+        display: none;
+    }
+
     .logo-switches .theme-toggle {
         padding: 0 0.2rem;
     }
@@ -238,12 +244,7 @@ html[data-theme="dark"] h3 img[src$=".svg"] {
     }
 }
 
-/* Very narrow phones: drop the | separator too. */
 @media screen and (max-width: 400px) {
-    .logo-switches .nav-sep {
-        display: none;
-    }
-
     /* Tighter gaps so title + toggle + dropdown fit at 375px (iPhone SE). */
     .logo {
         column-gap: 0.3rem;

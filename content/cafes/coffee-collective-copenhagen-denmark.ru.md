@@ -4,7 +4,7 @@ draft: false
 title: 'Coffee Collective Jægersborggade — Копенгаген, Дания'
 cover:
     image: /mini/cafes/coffee-collective.webp
-translated_from: eb045023158dfb8a8e9f7072bc544581bfb17d78
+translated_from: 9179646738199a2a95e2e47c2b518524bb1397fb
 ---
 
 В тихом районе за пределами центра кофейня занимает помещение, похожее на просторную квартиру в старом доме.

@@ -2,6 +2,8 @@
 date: '2020-09-05'
 draft: false
 title: 'Why Knot - Minsk, Belarus'
+coordinates: [53.9006, 27.559]
+country: Belarus
 cover:
     image: /mini/cafes/why-knot.webp
 ---

@@ -13,20 +13,42 @@
 {{- range $id, $category := $tagCategories.categories }}
     {{- $categories = $categories | append (merge $category (dict "id" $id)) }}
 {{- end }}
+{{- $categories = sort $categories "order" }}
+
+{{- $tagsByCategory := dict }}
+{{- range $category := $categories }}
+    {{- $categoryTags := slice }}
+    {{- range $category.tags }}
+        {{- $tag := . }}
+        {{- with $.Site.GetPage (printf "/tags/%s" $tag) }}
+            {{- $categoryTags = $categoryTags | append (dict "name" $tag "title" .Title "count" (len .Pages) "permalink" .RelPermalink) }}
+        {{- end }}
+    {{- end }}
+    {{- $tagsByCategory = merge $tagsByCategory (dict $category.id $categoryTags) }}
+{{- end }}
+
+{{- $mapCategories := where $categories "map" true }}
+{{- $treeTags := index $tagsByCategory "varietal" }}
+
+<div class="terms-view">
+    {{- /* CSS :has() drives the switches. */}}
+    <div class="view-switch" role="radiogroup" aria-label="{{ i18n "tags_view" }}">
+        <input type="radio" name="tags-view" id="tags-view-list" value="list" checked>
+        <label for="tags-view-list">{{ i18n "tags_view_list" }}</label>
+        <input type="radio" name="tags-view" id="tags-view-map" value="map">
+        <label for="tags-view-map">{{ i18n "tags_view_map" }}</label>
+        {{- with $treeTags }}
+        <input type="radio" name="tags-view" id="tags-view-tree" value="tree">
+        <label for="tags-view-tree">{{ i18n "tags_view_tree" }}</label>
+        {{- end }}
+    </div>
 
 <div class="terms-tags">
-{{- range $category := sort $categories "order" }}
+{{- range $category := $categories }}
     <div class="tag-category">
         <h2 class="tag-header">{{ i18n (printf "tagcat_%s" $category.id) }}</h2>
         <div class="tag-group">
-        {{- $categoryTags := slice }}
-        {{- range $category.tags }}
-            {{- $tag := . }}
-            {{- with $.Site.GetPage (printf "/tags/%s" $tag) }}
-                {{- $categoryTags = $categoryTags | append (dict "title" .Title "count" (len .Pages) "permalink" .RelPermalink) }}
-            {{- end }}
-        {{- end }}
-        {{- range sort $categoryTags (default "count" $category.sort) "desc" }}
+        {{- range sort (index $tagsByCategory $category.id) (default "count" $category.sort) "desc" }}
             <a href="{{ .permalink }}">{{ .title }} <sup><strong>{{ .count }}</strong></sup></a>
         {{- end }}
         </div>
@@ -34,18 +56,67 @@
 {{- end }}
 </div>
 
+{{- $map := hugo.Data.world_map }}
+{{- $W := $map.width }}
+{{- $H := $map.height }}
+<div class="tags-map map-view">
+    <div class="view-switch" role="radiogroup" aria-label="{{ i18n "tags_view_map" }}">
+    {{- range $i, $category := $mapCategories }}
+        <input type="radio" name="tags-map-mode" id="tags-map-{{ $category.id }}" value="{{ $category.id }}"{{ if eq $i 0 }} checked{{ end }}>
+        <label for="tags-map-{{ $category.id }}">{{ i18n (printf "tagcat_%s" $category.id) }}</label>
+    {{- end }}
+    </div>
+
+    <div class="full-bleed">
+    <div class="map-frame">
+    <svg class="world-map" preserveAspectRatio="xMidYMid slice" viewBox="0 0 {{ $W }} {{ $H }}" data-width="{{ $W }}" data-height="{{ $H }}"
+         style="--map-ratio: {{ div $W $H }}" role="img" aria-label="{{ i18n "tags_view_map" }}">
+        {{ partialCached "world-map-land.html" . "land" }}
+    {{- range $category := $mapCategories }}
+        <g class="map-layer map-{{ $category.id }}">
+        {{- range $tag := index $tagsByCategory $category.id }}
+            {{- with index $map.countries $tag.name }}
+                {{- $bin := partial "tag-bin.html" $tag.count }}
+            <a href="{{ $tag.permalink }}" class="map-country bin-{{ $bin }}">
+                <title>{{ $tag.title }}: {{ $tag.count }}</title>
+                <path d="{{ . }}"/>
+            </a>
+            {{- else }}
+                {{- warnf "layouts/tags/terms.html: tag %q has no shape in data/world_map.json" $tag.name }}
+            {{- end }}
+        {{- end }}
+        </g>
+    {{- end }}
+    </svg>
+    </div>
+    </div>
+
+    <div class="map-legend">
+        {{- partial "bin-legend.html" }}
+    </div>
+</div>
+
+{{- with $treeTags }}
+<div class="tags-tree">
+    <div class="full-bleed">
+    {{ partial "varietal-tree.html" (dict "tags" . "lang" site.Language.Lang) }}
+    </div>
+    <div class="map-legend">
+        {{- partial "bin-legend.html" }}
+        <span class="map-legend-item"><svg class="legend-line" width="28" height="8" aria-hidden="true"><path d="M1,4 H27" class="uncertain"/></svg>{{ i18n "tree_uncertain" }}</span>
+        <span class="map-legend-item"><span class="legend-ancestor"></span>{{ i18n "tree_ancestor" }}</span>
+    </div>
+</div>
+{{- end }}
+</div>
+
+{{ partial "page-assets.html" (slice "css/world-map.css" "css/tags.css" "js/extended/world-map.js" "js/extended/tags-tree.js") }}
+
 <style>
-.tag-category {
-    margin-bottom: 2rem;
+{{- range $mapCategories }}
+.tags-map:has(#tags-map-{{ .id }}:checked) .map-{{ .id }} {
+    display: inline;
 }
-.tag-header {
-    margin: 1rem 0;
-    font-size: 1.5rem;
-}
-.tag-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-}
+{{- end }}
 </style>
 {{- end }}

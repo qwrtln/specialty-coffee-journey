@@ -1,0 +1,292 @@
+# Varietal parents for the /tags/ tree. Every varietal tag needs an entry; non-tags are ancestors.
+#   uncertain: parents from secondary or disputed sources (dashed).
+#   names:     pl/ru names for ancestors.
+#   aside:     reader tooltip, en/pl/ru.
+#   note, source: maintainer notes, not shown.
+
+# Left to right.
+families: [landraces, typica, crosses, bourbon, hybrids, unknown]
+
+varietals:
+  # Species roots.
+  Heirloom:
+    family: landraces
+    note: Ethiopian landraces, the origin of all arabica.
+  Robusta:
+    family: hybrids
+    note: Coffea canephora, a separate species.
+
+  # Ethiopian landraces and selections.
+  Yemeni landraces:
+    family: landraces
+    parents: [Heirloom]
+    names: { pl: "Odmiany jemeńskie", ru: "Йеменские сорта" }
+    note: Arabica taken from Ethiopia to Yemen; the source of Typica and Bourbon.
+    source: https://varieties.worldcoffeeresearch.org/varieties/mundo-novo
+  Rume Sudan:
+    family: landraces
+    parents: [Heirloom]
+    note: Landrace from the Boma Plateau, Sudan; a parent of H1, Batian and Ruiru 11.
+    source: https://varieties.worldcoffeeresearch.org/varieties/centroamericano
+  "74112":
+    family: landraces
+    parents: [Heirloom]
+    note: JARC selection from the Metu Bishari forest, 1974.
+    source: https://glossary.greencoffeecollective.com/coffee-varieties-and-genetics/jarc-varietals
+  "74158":
+    family: landraces
+    parents: [Heirloom]
+    note: JARC selection, 1974.
+    source: https://glossary.greencoffeecollective.com/coffee-varieties-and-genetics/jarc-varietals
+  "74410":
+    aside:
+      en: "No source knows this number; probably 74110, a 1974 Ethiopian research selection."
+      pl: "Żadne źródło nie zna tego numeru; prawdopodobnie chodzi o 74110, etiopską selekcję z 1974 roku."
+      ru: "Ни один источник не знает этот номер; вероятно, это 74110, эфиопская селекция 1974 года."
+    family: landraces
+    parents: [Heirloom]
+    uncertain: [Heirloom]
+    note: No source knows a 74410; likely 74110, a JARC selection from 1974.
+  Dega:
+    family: landraces
+    parents: [Heirloom]
+    note: Local landrace of the Gedeo zone.
+    source: https://www.cafeimports.com/europe/blog/?p=40965
+  Kurume:
+    family: landraces
+    parents: [Heirloom]
+    note: Local landrace of the Gedeo zone (Kudhum in Guji).
+    source: https://www.cafeimports.com/europe/blog/?p=40965
+  Welicho:
+    family: landraces
+    parents: [Heirloom]
+    note: Local landrace name of Guji and Gedeo.
+    source: https://glossary.greencoffeecollective.com/coffee-varieties-and-genetics/welicho
+  Wolisho:
+    family: landraces
+    parents: [Heirloom]
+    note: Local landrace of the Gedeo zone.
+    source: https://www.cafeimports.com/europe/blog/?p=40965
+  Geisha:
+    family: landraces
+    parents: [Heirloom]
+    note: Ethiopian landrace.
+    source: https://varieties.worldcoffeeresearch.org/varieties/geisha-panama
+  Java:
+    aside:
+      en: "Not a Typica, as often thought, but an Ethiopian landrace."
+      pl: "Nie Typica, jak się często uważa, lecz etiopska odmiana lokalna."
+      ru: "Не Typica, как часто считают, а эфиопский местный сорт."
+    family: landraces
+    parents: [Heirloom]
+    note: Ethiopian landrace, not a Typica.
+    source: https://varieties.worldcoffeeresearch.org/varieties/java
+  Pink Bourbon:
+    aside:
+      en: "Despite the name, not a Bourbon: DNA tests show an Ethiopian landrace."
+      pl: "Mimo nazwy to nie Bourbon: badania DNA wskazują na etiopską odmianę lokalną."
+      ru: "Несмотря на название, не Bourbon: анализ ДНК показал эфиопский местный сорт."
+    family: landraces
+    parents: [Heirloom]
+    note: Genetic tests show an Ethiopian landrace, not a Bourbon.
+    source: https://www.cafeimports.com/europe/blog/?p=52997
+  Chiroso:
+    aside:
+      en: "Long taken for a Caturra mutation; a genetic study shows an Ethiopian landrace."
+      pl: "Długo uznawana za mutację Caturry; badanie genetyczne wskazuje na etiopską odmianę lokalną."
+      ru: "Долго считался мутацией Caturra; генетическое исследование показало эфиопский местный сорт."
+    family: landraces
+    parents: [Heirloom]
+    note: Genetic study shows an Ethiopian landrace, not a Caturra mutation.
+    source: https://link.springer.com/article/10.1007/s13562-024-00934-9
+  Bourbon Aji:
+    aside:
+      en: "Sources disagree: an Ethiopian landrace by one genetic test, a Caturra × Timor cross by another account."
+      pl: "Źródła się różnią: według jednego testu genetycznego to etiopska odmiana lokalna, według innego krzyżówka Caturra × Timor."
+      ru: "Источники расходятся: по одному генетическому тесту это эфиопский местный сорт, по другим данным — гибрид Caturra × Timor."
+    family: landraces
+    parents: [Heirloom]
+    uncertain: [Heirloom]
+    note: One source reports genetic tests pointing to Ethiopian landraces; another calls it Caturra × Timor Hybrid.
+    source: https://dailycoffeenews.com/2019/02/07/the-coffee-roasters-complete-guide-to-coffee-varieties-and-cultivars/
+
+  # Yemen.
+  Udaini:
+    family: landraces
+    parents: [Yemeni landraces]
+    note: Yemeni farmers' name; DNA puts Udaini trees in all three Yemeni genetic groups.
+    source: https://www.mdpi.com/2073-4395/12/8/1970
+  Typica:
+    family: typica
+    parents: [Yemeni landraces]
+    source: https://varieties.worldcoffeeresearch.org/varieties/typica
+  Bourbon:
+    family: bourbon
+    parents: [Yemeni landraces]
+    source: https://varieties.worldcoffeeresearch.org/varieties/bourbon
+
+  # Typica branch.
+  Kent:
+    family: typica
+    parents: [Typica]
+    note: Rust-resistant Typica selection from Mysore, India.
+    source: https://library.sweetmarias.com/glossary/kents/
+  SL14:
+    family: typica
+    parents: [Typica]
+    note: Typica-like genetic background.
+    source: https://varieties.worldcoffeeresearch.org/varieties/sl14
+  SL34:
+    family: typica
+    parents: [Typica]
+    note: Typica-like genetic background.
+    source: https://varieties.worldcoffeeresearch.org/varieties/sl34
+  Nyasaland:
+    family: typica
+    parents: [Typica]
+    note: Likely Typica-like genetic background.
+    source: https://varieties.worldcoffeeresearch.org/varieties/nyasaland
+  Pache:
+    family: typica
+    parents: [Typica]
+    note: Natural mutation of Typica.
+    source: https://varieties.worldcoffeeresearch.org/varieties/pache
+  Pluma Hidalgo:
+    family: typica
+    parents: [Typica]
+    note: Local Typica mutation of Oaxaca, Mexico.
+    source: https://southdowncoffee.squarespace.com/blog/whats-in-a-name/typica-de-pluma
+
+  # Bourbon branch.
+  Red Bourbon:
+    family: bourbon
+    parents: [Bourbon]
+    note: The red-fruited form of Bourbon.
+  Yellow Bourbon:
+    family: bourbon
+    parents: [Bourbon]
+    note: The yellow-fruited form of Bourbon.
+  Caturra:
+    family: bourbon
+    parents: [Bourbon]
+    note: Natural mutation of Bourbon.
+    source: https://varieties.worldcoffeeresearch.org/varieties/caturra
+  Pacas:
+    family: bourbon
+    parents: [Bourbon]
+    note: Natural mutation of Bourbon.
+    source: https://varieties.worldcoffeeresearch.org/varieties/pacas
+  Villa Sarchi:
+    family: bourbon
+    parents: [Bourbon]
+    note: Natural mutation of Bourbon.
+    source: https://varieties.worldcoffeeresearch.org/varieties/villa-sarchi
+  SL28:
+    family: bourbon
+    parents: [Bourbon]
+    note: Selection of Tanganyika Drought Resistant; Bourbon-like genetic background.
+    source: https://varieties.worldcoffeeresearch.org/varieties/sl28
+  Red Caturra:
+    family: bourbon
+    parents: [Caturra]
+    note: The red-fruited form of Caturra.
+  Caturron:
+    family: bourbon
+    parents: [Caturra]
+    uncertain: [Caturra]
+    note: Local cultivar of Huila, Colombia; roasters call it a Caturra mutation.
+    source: https://shroomffee.com/about/coffees/caturra-and-caturron/
+  Venecia:
+    family: bourbon
+    parents: [Caturra]
+    uncertain: [Caturra]
+    note: Natural mutation found in Venecia de San Carlos, Costa Rica; one source says of Bourbon instead.
+    source: https://interamericancoffee.com/?p=3224
+
+  # Typica × Bourbon.
+  Mundo Novo:
+    family: crosses
+    parents: [Typica, Bourbon]
+    source: https://varieties.worldcoffeeresearch.org/varieties/mundo-novo
+  Catuai:
+    family: crosses
+    parents: [Mundo Novo, Caturra]
+    source: https://varieties.worldcoffeeresearch.org/varieties/catuai
+  Red Catuai:
+    family: crosses
+    parents: [Catuai]
+    note: The red-fruited form of Catuai.
+
+  # Robusta introgression.
+  Timor:
+    family: hybrids
+    parents: [Typica, Robusta]
+    uncertain: [Typica]
+    note: Timor Hybrid, a natural arabica × robusta cross on Timor; which arabica is not recorded.
+    source: https://www.cenicafe.org/es/publications/arc060(03)210-228.pdf
+  Catimor:
+    family: hybrids
+    parents: [Caturra, Timor]
+    note: Caturra × Timor Hybrid, CIFC Portugal, 1959; a group of lines, not one variety.
+    source: https://varieties.worldcoffeeresearch.org/varieties/t8667
+  Castillo:
+    family: hybrids
+    parents: [Caturra, Timor]
+    note: Cenicafé composite of Caturra × Timor Hybrid progenies.
+    source: https://www.cenicafe.org/es/publications/arc060(03)210-228.pdf
+  Lempira:
+    family: hybrids
+    parents: [Timor, Caturra]
+    note: Timor Hybrid 832/1 × Caturra, IHCAFE.
+    source: https://varieties.worldcoffeeresearch.org/varieties/lempira
+  Sarchimor:
+    family: hybrids
+    parents: [Villa Sarchi, Timor]
+    note: Villa Sarchi × Timor Hybrid; T5296 is its best-known line.
+    source: https://varieties.worldcoffeeresearch.org/varieties/parainema
+  Parainema:
+    family: hybrids
+    parents: [Sarchimor]
+    note: Selection of T5296, IHCAFE.
+    source: https://varieties.worldcoffeeresearch.org/varieties/parainema
+  H1:
+    family: hybrids
+    parents: [Sarchimor, Rume Sudan]
+    note: Centroamericano, T5296 × Rume Sudan, F1 hybrid.
+    source: https://varieties.worldcoffeeresearch.org/varieties/centroamericano
+  Ethiosar:
+    family: hybrids
+    parents: [Rume Sudan, Sarchimor, Villa Sarchi]
+    uncertain: [Rume Sudan, Sarchimor, Villa Sarchi]
+    note: Rume Sudan × Sarchimor, crossed again with Villa Sarchi; roaster sources only.
+    source: https://ozonecoffee.co.uk/blogs/varietals/coffee-varietal-ethiosar
+  Batian:
+    family: hybrids
+    parents: [SL28, SL34, Rume Sudan, Timor]
+    note: Composite of SL28, SL34, Rume Sudan, N39, K7, SL4 and Timor Hybrid.
+    source: https://varieties.worldcoffeeresearch.org/varieties/batian
+  Ruiru 11:
+    family: hybrids
+    parents: [Catimor, SL28, Rume Sudan]
+    note: Catimor × a multicross of K7, SL28, N39, Rume Sudan and others; F1 hybrid.
+    source: https://varieties.worldcoffeeresearch.org/varieties/ruiru-11
+  Ateng Super:
+    family: hybrids
+    parents: [Catimor]
+    note: Indonesian Catimor line, named after Aceh Tengah.
+    source: https://royalcoffee.com/indonesian-coffee-cultivars-and-varieties/
+  P88:
+    family: hybrids
+    parents: [Catimor]
+    uncertain: [Catimor]
+    note: Selection from Colombia via Kenya and Thailand, reached Gayo in 1989; presumed Catimor.
+    source: https://dailycoffeenews.com/2026/03/18/a-guide-to-indonesian-coffee-cultivars-and-varieties/
+
+  # No known parentage.
+  El Pasti:
+    aside:
+      en: "No source on its parentage found yet."
+      pl: "Nie znaleziono jeszcze źródła o jej pochodzeniu."
+      ru: "Источник о его происхождении пока не найден."
+    family: unknown
+    note: No source found.

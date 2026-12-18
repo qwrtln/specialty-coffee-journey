@@ -2,6 +2,8 @@
 date: '2024-09-21'
 draft: false
 title: 'Mazelab - Prague, Czechia'
+coordinates: [50.0755, 14.4378]
+country: Czechia
 cover:
     image: /mini/cafes/mazelab-1.webp
 ---

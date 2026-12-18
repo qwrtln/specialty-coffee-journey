@@ -2,6 +2,8 @@
 date: '2026-01-05'
 draft: false
 title: 'La Escala - Santa Cruz de Tenerife, Spain'
+coordinates: [28.4636, -16.2518]
+country: Spain
 cover:
     image: /mini/cafes/la-escala.webp
 ---

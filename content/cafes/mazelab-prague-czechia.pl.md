@@ -4,7 +4,7 @@ draft: false
 title: 'Mazelab – Praga, Czechy'
 cover:
     image: /mini/cafes/mazelab-1.webp
-translated_from: 0c3be51e6beac815433d9753547a20ed66ad045a
+translated_from: 5e7e63f6e0c668bea0d553f985bc1b8dd09e2e2b
 ---
 
 Rzadko trafisz na kawiarnię, która łączy tak stylowy wystrój z tak bogatym wyborem świetnych ziaren.

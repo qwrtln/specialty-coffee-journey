@@ -2,6 +2,8 @@
 date: '2023-12-29'
 draft: false
 title: 'Kaffa - Helsinki, Finland'
+coordinates: [60.1699, 24.9384]
+country: Finland
 cover:
     image: /mini/cafes/kaffa-1.webp
 ---

@@ -1,0 +1,154 @@
+{{- /* Varietal tree. Context: "tags", "lang". One row per generation, oldest at the bottom.
+       Leaves with the same parents form one cluster. */ -}}
+{{- $data := hugo.Data.varietal_lineage }}
+{{- $lineage := $data.varietals }}
+{{- $lang := .lang }}
+
+{{- $tags := dict }}
+{{- range .tags }}
+    {{- $tags = merge $tags (dict .name .) }}
+    {{- $entry := index $lineage .name }}
+    {{- if not $entry }}
+        {{- warnf "layouts/_partials/varietal-tree.html: varietal %q has no entry in data/varietal_lineage.yaml" .name }}
+    {{- else if not $entry.family }}
+        {{- warnf "layouts/_partials/varietal-tree.html: varietal %q has no family in data/varietal_lineage.yaml" .name }}
+    {{- end }}
+{{- end }}
+
+{{- $names := slice }}
+{{- range $name, $_ := $lineage }}{{ $names = $names | append $name }}{{ end }}
+{{- $names = sort $names }}
+
+{{- $familyIndex := dict }}
+{{- range $i, $f := $data.families }}{{ $familyIndex = merge $familyIndex (dict $f $i) }}{{ end }}
+
+{{- /* Term title, else ancestor name. */}}
+{{- $label := dict }}
+{{- range $name := $names }}
+    {{- $entry := index $lineage $name }}
+    {{- $l := (index (default dict $entry.names) $lang) | default $name }}
+    {{- with index $tags $name }}{{ $l = .title }}{{ end }}
+    {{- $label = merge $label (dict $name $l) }}
+{{- end }}
+
+{{- $children := dict }}
+{{- range $name := $names }}
+    {{- range (index $lineage $name).parents }}
+        {{- $children = merge $children (dict . ((default slice (index $children .)) | append $name)) }}
+    {{- end }}
+{{- end }}
+
+{{- /* Generation: relax; lines of descent are far below 16. */}}
+{{- $gen := dict }}
+{{- range $names }}{{ $gen = merge $gen (dict . 0) }}{{ end }}
+{{- range seq 16 }}
+    {{- range $name := $names }}
+        {{- $g := 0 }}
+        {{- range (index $lineage $name).parents }}{{ $g = math.Max $g (add (index $gen .) 1) }}{{ end }}
+        {{- $gen = merge $gen (dict $name (int $g)) }}
+    {{- end }}
+{{- end }}
+{{- $maxGen := 0 }}
+{{- range $names }}{{ $maxGen = math.Max $maxGen (index $gen .) }}{{ end }}
+
+{{- /* $rank: place in row, 0 to 1. */}}
+{{- $rows := slice }}
+{{- $rank := dict }}
+{{- $edges := slice }}
+{{- range $g := seq 0 (int $maxGen) }}
+    {{- $groups := dict }}
+    {{- $groupOrder := slice }}
+    {{- range $name := $names }}
+        {{- if eq (index $gen $name) $g }}
+            {{- $entry := index $lineage $name }}
+            {{- $key := $name }}
+            {{- if not (index $children $name) }}
+                {{- $key = printf "leaves|%s|%s|%s" $entry.family (delimit (default slice $entry.parents) ",") (delimit (default slice $entry.uncertain) ",") }}
+            {{- end }}
+            {{- if not (index $groups $key) }}{{ $groupOrder = $groupOrder | append $key }}{{ end }}
+            {{- $groups = merge $groups (dict $key ((default slice (index $groups $key)) | append $name)) }}
+        {{- end }}
+    {{- end }}
+
+    {{- $items := slice }}
+    {{- range $i, $key := $groupOrder }}
+        {{- $members := index $groups $key }}
+        {{- $first := index $lineage (index $members 0) }}
+        {{- $parents := default slice $first.parents }}
+        {{- $fam := index $familyIndex $first.family }}
+        {{- /* Sort by parents' place, then family. */}}
+        {{- $toward := $fam }}
+        {{- with index $children (index $members 0) }}
+            {{- $sum := 0 }}
+            {{- range . }}{{ $sum = add $sum (index $familyIndex (index $lineage .).family) }}{{ end }}
+            {{- $toward = div (float $sum) (len .) }}
+        {{- end }}
+        {{- $near := 0.5 }}
+        {{- with $parents }}
+            {{- $sum := 0.0 }}
+            {{- range . }}{{ $sum = add $sum (index $rank .) }}{{ end }}
+            {{- $near = div $sum (len .) }}
+        {{- end }}
+        {{- $id := index $members 0 }}
+        {{- if gt (len $members) 1 }}{{ $id = printf "cluster-%d-%d" $g $i }}{{ end }}
+        {{- $items = $items | append (dict "id" $id "members" $members "parents" $parents "uncertain" (default slice $first.uncertain) "key" (add (mul $near 3) (mul $fam 0.6) (mul $toward 0.4))) }}
+    {{- end }}
+    {{- $items = sort $items "key" }}
+    {{- $last := math.Max 1 (sub (len $items) 1) }}
+    {{- range $i, $item := $items }}
+        {{- range $item.members }}{{ $rank = merge $rank (dict . (div (float $i) $last)) }}{{ end }}
+        {{- range $item.parents }}
+            {{- $edges = $edges | append (dict "parent" . "child" $item.id "uncertain" (in $item.uncertain .)) }}
+        {{- end }}
+    {{- end }}
+    {{- $rows = $rows | append (dict "items" $items) }}
+{{- end }}
+
+{{- define "partials/inline/lineage-chip" }}
+    
+    {{- with .tag }}
+    <a class="lineage-chip" href="{{ .permalink }}" data-name="{{ $.name }}"{{ with $.node }} data-node="{{ . }}"{{ end }}{{ with $.entry.aside }} title="{{ index . $.lang }}"{{ end }}>
+        <span class="chip-mark bin-{{ partial "tag-bin.html" .count }}"></span>
+        <span class="chip-text">
+            <span class="chip-name">{{ .title }} <span class="chip-count">{{ .count }}</span></span>
+            {{- with $.cross }}<span class="chip-cross">{{ . }}</span>{{ end }}
+        </span>
+    </a>
+    {{- else }}
+    <span class="lineage-chip lineage-ancestor" data-name="{{ .name }}"{{ with .node }} data-node="{{ . }}"{{ end }} tabindex="0">
+        <span class="chip-text">
+            <span class="chip-name">{{ .label }}</span>
+            {{- with .cross }}<span class="chip-cross">{{ . }}</span>{{ end }}
+        </span>
+    </span>
+    {{- end }}
+{{- end }}
+
+<div class="lineage" data-edges="{{ jsonify $edges }}">
+    <svg class="lineage-links" aria-hidden="true"></svg>
+    {{- range $rows }}
+    <div class="lineage-row">
+        {{- range $item := .items }}
+            {{- $cross := "" }}
+            {{- if gt (len $item.parents) 1 }}
+                {{- $parts := slice }}
+                {{- range $item.parents }}{{ $parts = $parts | append (printf "%s%s" (index $label .) (cond (in $item.uncertain .) "?" "")) }}{{ end }}
+                {{- $cross = delimit $parts " × " }}
+            {{- end }}
+            {{- if eq (len $item.members) 1 }}
+                {{- $name := index $item.members 0 }}
+                {{- template "partials/inline/lineage-chip" (dict "name" $name "label" (index $label $name) "tag" (index $tags $name) "entry" (index $lineage $name) "cross" $cross "node" $item.id "lang" $lang) }}
+            {{- else }}
+        <div class="lineage-cluster" data-node="{{ $item.id }}">
+            <div class="cluster-chips">
+                {{- range $name := $item.members }}
+                    {{- template "partials/inline/lineage-chip" (dict "name" $name "label" (index $label $name) "tag" (index $tags $name) "entry" (index $lineage $name) "cross" "" "node" "" "lang" $lang) }}
+                {{- end }}
+            </div>
+            {{- with $cross }}<span class="chip-cross">{{ . }}</span>{{ end }}
+        </div>
+            {{- end }}
+        {{- end }}
+    </div>
+    {{- end }}
+</div>

@@ -1,6 +1,8 @@
 ---
 date: '2026-12-12'
 title: 'Cavi Cafe - Kraków, Poland'
+coordinates: [50.0614, 19.9366]
+country: Poland
 cover:
     image: /mini/cafes/cavi.webp
 ---

@@ -4,7 +4,7 @@ draft: false
 title: 'Risø — Тромсё, Норвегия'
 cover:
     image: /mini/cafes/riso.webp
-translated_from: db42db641785dda4205ab7bd19a3da3fd677b253
+translated_from: cad6438fcc04d0675538caee1c9344ed3d0a139e
 ---
 
 В зимних сумерках за Полярным кругом, да ещё в таком маленьком городке, как Тромсё, я не ожидал наткнуться на спешелти-кофейню.

@@ -2,6 +2,8 @@
 date: '2020-02-29'
 draft: false
 title: 'Crooked Nose & Coffee Stories - Vilnius, Lithuania'
+coordinates: [54.6872, 25.2797]
+country: Lithuania
 cover:
     image: /mini/cafes/crooked-nose.webp
 tags: ['Crooked Nose']

@@ -1,0 +1,92 @@
+{{- define "main" }}
+<header class="page-header">
+    <h1>{{ .Title }}</h1>
+</header>
+
+{{- $map := hugo.Data.world_map }}
+{{- $W := $map.width }}
+{{- $H := $map.height }}
+{{- $lang := site.Language.Lang }}
+
+{{- /* Coordinates come from the English page. */}}
+{{- $cafes := slice }}
+{{- range $source := where hugo.Sites.Default.RegularPages "Section" "cafes" }}
+    {{- $page := index (where .AllTranslations "Language.Lang" $lang) 0 }}
+    {{- if not (index $map.countries .Params.country) }}
+        {{- warnf "layouts/cafes-map.html: %s has no country of data/world_map.json (country: %q)" .File.Path .Params.country }}
+    {{- end }}
+    {{- with .Params.coordinates }}
+        {{- $cafes = $cafes | append (dict "key" (delimit . ",") "point" (partial "world-map-point.html" .) "page" $page "country" $source.Params.country) }}
+    {{- else }}
+        {{- warnf "layouts/cafes-map.html: %s has no coordinates" .File.Path }}
+    {{- end }}
+{{- end }}
+
+{{- /* One marker per city. */}}
+{{- $cities := slice }}
+{{- range $key := uniq (apply $cafes "index" "." "key") }}
+    {{- $group := where $cafes "key" $key }}
+    {{- $cities = $cities | append (dict "point" (index $group 0).point "pages" (apply $group "index" "." "page")) }}
+{{- end }}
+
+{{- /* First view: all markers. */}}
+{{- $margin := 24 }}
+{{- $xs := apply (apply $cities "index" "." "point") "index" "." 0 }}
+{{- $ys := apply (apply $cities "index" "." "point") "index" "." 1 }}
+{{- $minX := sub (math.Min $xs) $margin }}
+{{- $minY := sub (math.Min $ys) $margin }}
+{{- $w := sub (add (math.Max $xs) $margin) $minX }}
+{{- $h := sub (add (math.Max $ys) $margin) $minY }}
+{{- if lt (div $w $h) (div $W $H) }}
+    {{- $w = div (mul $h $W) $H }}
+{{- end }}
+{{- $w = math.Min $w $W }}
+{{- $h = div (mul $w $H) $W }}
+{{- $cx := add (math.Min $xs) (div (sub (math.Max $xs) (math.Min $xs)) 2) }}
+{{- $cy := add (math.Min $ys) (div (sub (math.Max $ys) (math.Min $ys)) 2) }}
+{{- $x := math.Max 0 (math.Min (sub $W $w) (sub $cx (div $w 2))) }}
+{{- $y := math.Max 0 (math.Min (sub $H $h) (sub $cy (div $h 2))) }}
+{{- /* ~5px; cafes-map.js keeps it there. */}}
+{{- $r := div $w 180 }}
+
+<div class="cafe-map map-view">
+    <div class="full-bleed">
+    <div class="map-frame">
+    <svg class="world-map" preserveAspectRatio="xMidYMid slice" viewBox="{{ printf "%.1f %.1f %.1f %.1f" $x $y $w $h }}" data-width="{{ $W }}" data-height="{{ $H }}"
+         style="--map-ratio: {{ div $W $H }}" role="img" aria-label="{{ .Title }}">
+        {{ partialCached "world-map-land.html" . "land" }}
+        <g class="cafe-countries">
+        {{- range uniq (apply $cafes "index" "." "country") }}
+            <path d="{{ index $map.countries . }}"/>
+        {{- end }}
+        </g>
+        <g class="cafe-markers">
+        {{- range $i, $city := $cities }}
+            {{- $titles := slice }}
+            {{- range $city.pages }}{{ $titles = $titles | append .Title }}{{ end }}
+            {{- $titles = delimit $titles "; " }}
+            <a href="{{ (index $city.pages 0).RelPermalink }}" class="cafe-marker" data-card="cafe-card-{{ $i }}" aria-label="{{ $titles }}">
+                <title>{{ $titles }}</title>
+                <circle cx="{{ printf "%.1f" (index $city.point 0) }}" cy="{{ printf "%.1f" (index $city.point 1) }}" r="{{ printf "%.1f" $r }}"/>
+            </a>
+        {{- end }}
+        </g>
+    </svg>
+    </div>
+    </div>
+
+    {{- range $i, $city := $cities }}
+    <div class="cafe-card" id="cafe-card-{{ $i }}" hidden>
+        {{- range $city.pages }}
+        <a href="{{ .RelPermalink }}" class="cafe-card-item">
+            {{- with .Params.cover.image }}
+            <img src="{{ . }}" alt="" loading="lazy">
+            {{- end }}
+            <span>{{ .Title }}</span>
+        </a>
+        {{- end }}
+    </div>
+    {{- end }}
+</div>
+{{ partial "page-assets.html" (slice "css/world-map.css" "js/extended/world-map.js" "js/extended/cafes-map.js") }}
+{{- end }}

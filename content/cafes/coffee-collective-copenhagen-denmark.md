@@ -2,6 +2,8 @@
 date: '2022-12-30'
 draft: false
 title: 'Coffee Collective Jægersborggade - Copenhagen, Denmark'
+coordinates: [55.6761, 12.5683]
+country: Denmark
 cover:
     image: /mini/cafes/coffee-collective.webp
 ---

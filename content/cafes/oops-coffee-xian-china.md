@@ -2,6 +2,8 @@
 date: '2026-10-23'
 draft: false
 title: 'Oops Coffee - Xi''an, China'
+coordinates: [34.3416, 108.9398]
+country: China
 cover:
     image: /mini/cafes/oops-coffee.webp
 ---

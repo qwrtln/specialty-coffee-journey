@@ -4,7 +4,7 @@ draft: false
 title: 'Monk – Rodos, Grecja'
 cover:
     image: /mini/cafes/monk-1.webp
-translated_from: 8c444b22d20e3cd28af1f138b83e05a8154a829b
+translated_from: de29ef3600317ff61e1d0fb1ecc782439eb7567d
 ---
 
 Czy miejsce tak turystyczne jak Rodos będzie miało z kawą specialty nie po drodze?

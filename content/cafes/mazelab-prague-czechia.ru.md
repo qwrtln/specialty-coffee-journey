@@ -4,7 +4,7 @@ draft: false
 title: 'Mazelab — Прага, Чехия'
 cover:
     image: /mini/cafes/mazelab-1.webp
-translated_from: 0c3be51e6beac815433d9753547a20ed66ad045a
+translated_from: 5e7e63f6e0c668bea0d553f985bc1b8dd09e2e2b
 ---
 
 Вам нечасто попадётся кофейня, где стильный дизайн сочетается с таким богатым выбором отличного зерна.

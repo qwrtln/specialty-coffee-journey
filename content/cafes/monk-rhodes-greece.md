@@ -2,6 +2,8 @@
 date: '2023-10-03'
 draft: false
 title: 'Monk - Rhodes, Greece'
+coordinates: [36.4341, 28.2176]
+country: Greece
 cover:
     image: /mini/cafes/monk-1.webp
 ---

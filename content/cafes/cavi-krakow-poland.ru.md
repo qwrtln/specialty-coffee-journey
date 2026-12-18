@@ -3,7 +3,7 @@ date: '2026-12-12'
 title: 'Cavi Cafe — Краков, Польша'
 cover:
     image: /mini/cafes/cavi.webp
-translated_from: 5b41d3fa01416169324abf6c48a2b5f8ab2c36cf
+translated_from: 56bcd155a66a031961ea3e3dc780e90a8a0545ee
 ---
 
 Наверное, каждый хоть раз мечтал о своём проигрывателе.

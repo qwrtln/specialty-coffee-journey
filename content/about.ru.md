@@ -1,10 +1,11 @@
 ---
 searchHidden: true
 comments: false
+disableShare: true
 build:
   render: always
   list: false
-translated_from: 8206d94710d3561b546d84967b266e231e940910
+translated_from: c0e89e3b15a4452d0be654f130491829692bdf6e
 ---
 ### ![](/icons/coffee-cup.svg) Привет, я Анджей, любитель кофе. Моё кофейное путешествие:
  - Познакомился с миром спешелти в 2012
