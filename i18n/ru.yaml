@@ -33,3 +33,7 @@
   translation: "поиск"
 - id: search_results
   translation: "результаты поиска"
+
+# Native share button (layouts/_partials/share_icons.html)
+- id: share_native
+  translation: "Поделиться"

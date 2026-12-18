@@ -21,6 +21,8 @@ params:
 
   comments: true
 
+  ShowShareButtons: true
+
 languages:
   en:
     weight: 1

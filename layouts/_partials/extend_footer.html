@@ -16,6 +16,11 @@
     <script src="{{ $imagerotate.RelPermalink }}" data-lang-prefix="{{ $langPrefix }}"></script>
 {{ end }}
 
+{{ with resources.Get "js/extended/share.js" }}
+    {{ $sharejs := . | resources.Minify }}
+    <script src="{{ $sharejs.RelPermalink }}"></script>
+{{ end }}
+
 {{ with resources.Get "js/extended/simpleanalytics.js" }}
     {{ $analytics := . | resources.Minify }}
     <script src="{{ $analytics.RelPermalink }}"></script>

@@ -272,3 +272,17 @@ html[data-theme="dark"] h3 img[src$=".svg"] {
         margin-left: auto;
     }
 }
+
+/* Share buttons: the theme's `display: inline-flex` beats the `hidden` attribute, so restore it. */
+.share-buttons li[hidden] {
+    display: none;
+}
+
+.share-buttons .share-native button {
+    display: inline-flex;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+}
