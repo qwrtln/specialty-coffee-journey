@@ -15,7 +15,7 @@ params:
     hiddenInList: false
 
   assets:
-    favicon: "/icons/coffee-cup.svg"
+    favicon: "/favicon.ico"
     safari_pinned_tab: "/icons/coffee-cup.svg"
 
   ShowPostNavLinks: true
