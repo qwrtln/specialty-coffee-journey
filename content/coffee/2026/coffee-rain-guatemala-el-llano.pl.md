@@ -7,7 +7,7 @@ cover:
 translated_from: 53b60de5d52e211f6d4b4d56fc3425fa1ad91897
 ---
 
-Ta kawa przyszła w czteropaku razem z [poprzedniczką](/pl/coffee/2026/coffee-rain-guatemala-san-jeronimo-miramar/).
-Z tych dwóch zdecydowanie lepsza: obiecane kwiatowe nuty naprawdę było czuć.
+Ta kawa przyszła w czteropaku razem z [poprzednią](/pl/coffee/2026/coffee-rain-guatemala-san-jeronimo-miramar/).
+Zdecydowanie lepsza z dwu. Wyraźnie odczuwalne obiecywane kwiatowe nuty.
 
 ![Coffee Rain Guatemala El Llano](/2026/11a.webp)

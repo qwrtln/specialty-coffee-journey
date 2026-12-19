@@ -8,10 +8,10 @@ cover:
 translated_from: 9d63da38d0b556963731e94065dd9c405b6b6b1f
 ---
 
-Rzadko się zdarza, żeby kawa w kawiarni olśniła cię już przy pierwszym łyku.
-Tak było z White Lotus.
-Bogaty kwiatowy smak był tak nienaganny, że zgubiłem wątek i przez chwilę po prostu się nim delektowałem.
-Postanowiłem zamówić paczkę, zanim jeszcze dopiłem filiżankę.
+Rzadko się zdarza, żeby kawa w kawiarni oczarowała już przy pierwszym łyku.
+A właśnie tak było z *White Lotus* (ang. biały lotos).
+Bogaty kwiatowy smak był tak nieskazitelny, że na moment się zamyśliłem i po prostu pogrążyłem w filiżance.
+Postanowiłem zamówić paczkę, jeszcze zanim dopiłem.
 
 Niestety w domu nie udało mi się odtworzyć tego smaku.
 Najważniejszy wniosek: liczą się nie tylko mielenie i metoda parzenia.

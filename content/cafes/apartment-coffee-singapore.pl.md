@@ -38,7 +38,7 @@ Na ich stanowisku wszystkiego jest po sześć (szkła, filiżanek, wag), do tego
 
 |![Apartment Coffee](/cafes/apartment-coffee-12.webp)|
 |:---:|
-|Po lewej widoczny niebieski [refraktometr](https://en.wikipedia.org/wiki/Refractometer). Tylko topowy barista używałby go przy pracy.|
+|Po lewej widoczny niebieski [refraktometr](https://pl.wikipedia.org/wiki/Refraktometr). Tylko topowy barista używałby go przy pracy.|
 
 Nie mogliśmy się powstrzymać i zamówiliśmy wszystkiego po trochę: kawy, herbaty i czekolady.
 Wszystko najwyższej jakości.

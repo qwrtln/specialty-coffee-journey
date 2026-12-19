@@ -8,8 +8,8 @@ cover:
 translated_from: 8025b534fee3085593ea874f589329c1dbbab08b
 ---
 
-Наконец-то они научились печатать QR-коды, которые действительно сканируются [\[ссылка\]](https://qrco.de/bf2jfw).
-[Раньше](/ru/coffee/2023/karma-colombia-finca-los-arboles/) они были слишком мелкими и недостаточно контрастными.
+Наконец-то QR-код на упаковке достаточно крупный и контрастный, чтобы его можно было отсканировать [\[ссылка\]](https://qrco.de/bf2jfw).
+[Прежние](/ru/coffee/2023/karma-colombia-finca-los-arboles/) были бесполезны.
 
 ![Karma Uganda Bukonzo](/2025/24a.webp)
 ![Karma Uganda Bukonzo](/2025/24b.webp)

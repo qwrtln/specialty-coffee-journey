@@ -15,9 +15,9 @@ Usually, when your taste buds are overwhelmed by sugar, even the most intensely 
 It's worth noting that this taste was achieved without any tricks, such as infusing the coffee with fruit.
 It's a trend I'm personally not a fan of.
 
-![The Naughty Dog Colombia Finca Las Floers](/2026/01a.webp)
-![The Naughty Dog Colombia Finca Las Floers](/2026/01b.webp)
+![The Naughty Dog Colombia Finca Las Flores](/2026/01a.webp)
+![The Naughty Dog Colombia Finca Las Flores](/2026/01b.webp)
 
 By the way, I really appreciate thoughtful touches like the dog paws at the bottom.
 The pun on PET plastic is probably intentional.
-![The Naughty Dog Colombia Finca Las Floers](/2026/01c.webp)
+![The Naughty Dog Colombia Finca Las Flores](/2026/01c.webp)

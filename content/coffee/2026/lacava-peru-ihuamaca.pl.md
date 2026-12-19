@@ -7,7 +7,7 @@ cover:
 translated_from: ac44cdb9c4e87fa10d28027de2e26cd1694575b6
 ---
 
-Typowa dla Lacavy kawa uniwersalna, w sam raz do pracy.
+Kawa na codzienny przelew, w sam raz do popijania przy pracy.
 
 ![Lacava Peru Ihuamaca](/2026/04a.webp)
 ![Lacava Peru Ihuamaca](/2026/04b.webp)

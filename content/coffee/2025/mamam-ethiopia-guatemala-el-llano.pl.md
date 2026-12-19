@@ -8,9 +8,9 @@ cover:
 translated_from: 454ded874500a439a6ac60880bbbad40de02bb57
 ---
 
-Złożony profil smaku. Żeby go docenić, trzeba było znaleźć na niego czas.
-Picie jej mimochodem, przy innych zajęciach, wydawało mi się marnotrawstwem.
-To przypomnienie, że kawa wysokiej jakości zasługuje na pełną uwagę.
+Złożony profil sensoryczny. Żeby go docenić, trzeba było znaleźć na niego czas.
+Picie tej kawy mimochodem byłoby marnotrawstwem.
+To przypomnienie, że kawa wysokiej jakości zasługuje na rytuał i pełną uwagę.
 
 ![Mamam Guatemala El Llano](/2025/20a.webp)
 ![Mamam Guatemala El Llano](/2025/20b.webp)

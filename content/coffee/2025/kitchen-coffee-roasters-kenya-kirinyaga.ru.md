@@ -10,7 +10,7 @@ translated_from: 0a6b074df8ff7f10092affeb236f8d848af49d46
 
 Подарок из-за границы.
 По качеству он уступает остальным кофе на этом сайте, но отлично подходил, чтобы пить его между делом.
-Например, за работой или на деловых созвонах.
+Например, за работой или на онлайн-встречах.
 
 ![Kitchen Coffee Roasters Kenya Kirinyaga](/2025/13a.webp)
 ![Kitchen Coffee Roasters Kenya Kirinyaga](/2025/13b.webp)

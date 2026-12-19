@@ -7,8 +7,8 @@ cover:
 translated_from: 41058bb0918b74fd5a7ba038d36013d167dad9c1
 ---
 
-Kupiłem ją pod wpływem impulsu, kiedy w kawiarni na rogu spróbowałem wyjątkowo czystego i owocowego batch brew.
-Mój domowy napar nie był aż tak dobry, ale po każdym łyku zostawiał bardzo przyjemny, długo utrzymujący się owocowy posmak.
+Impulsywny zakup po spróbowaniu w kawiarni wyjątkowo czystego i owocowego *batch brew*.
+To, co udawało się zrobić w domu, nie było aż tak smaczne, ale każdy łyk pozostawiał po sobie długi i przyjemny owocowy posmak.
 
 ![Right Side Peru Héctor Saavedra](/2026/05a.webp)
 ![Right Side Peru Héctor Saavedra](/2026/05b.webp)

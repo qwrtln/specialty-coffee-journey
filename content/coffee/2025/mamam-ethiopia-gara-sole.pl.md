@@ -9,9 +9,9 @@ translated_from: 84073a6e2648b97880277cc71d9bba9430572c76
 ---
 
 Rzadki przypadek, gdy opis smaku na etykiecie zgadza się w 100 %.
-W smaku była biała herbata, która szczególnie przypadła mi do gustu.
-Zwykle paczka kawy schodzi mi w 3–4 tygodnie.
-Ta zniknęła w zaledwie dwa.
+Szczególnie posmakowały mi nuty białej herbaty.
+Zwykle paczka kawy wystarcza na 3–4 tygodnie.
+Ta zniknęła w ledwie dwa.
 
 ![Mamam Ethiopia Gara Sole](/2025/19a.webp)
 ![Mamam Ethiopia Gara Sole](/2025/19b.webp)

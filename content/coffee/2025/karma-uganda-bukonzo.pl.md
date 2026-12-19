@@ -8,8 +8,8 @@ cover:
 translated_from: 8025b534fee3085593ea874f589329c1dbbab08b
 ---
 
-W końcu nauczyli się drukować kody QR, które naprawdę da się zeskanować [\[link\]](https://qrco.de/bf2jfw).
-[Wcześniej](/pl/coffee/2023/karma-colombia-finca-los-arboles/) były za małe i miały za słaby kontrast.
+W końcu QR kod na nadruku jest na tyle duży i ma na tyle mocny kontrast, że da się zeskanować [\[link\]](https://qrco.de/bf2jfw).
+[Wcześniejsze](/pl/coffee/2023/karma-colombia-finca-los-arboles/) były bezużyteczne.
 
 ![Karma Uganda Bukonzo](/2025/24a.webp)
 ![Karma Uganda Bukonzo](/2025/24b.webp)

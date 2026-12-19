@@ -8,8 +8,8 @@ cover:
 translated_from: 5e4d7e6c465a98ba37591a9436f55e5b397f7a2d
 ---
 
-Na widok paczki od razu przyszło mi do głowy: „Przecież to wygląda zupełnie jak M&M's”.
-To na pewno wpłynęło na moje wrażenia, bo po otwarciu zapach przypominał torebkę słodkich czekoladek.
+Na widok paczki od razu przyszło mi do głowy: „Zupełnie jak paczka M&M's”.
+I to pewnie wpłynęło na moje wrażenia, bo po otwarciu aromat przypominał torebkę słodkich czekoladek.
 W smaku było podobnie: ta kawa była słodka jak prawdziwe M&M'sy.
 Idealny napar na poprawę humoru podczas długich dni w pracy.
 

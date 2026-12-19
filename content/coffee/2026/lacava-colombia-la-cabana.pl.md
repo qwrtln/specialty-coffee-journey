@@ -7,8 +7,8 @@ cover:
 translated_from: fb390db2ddb14ff482fff3518a8bdbd5f43fcb96
 ---
 
-Zimą zwykle omijam tak owocowe kawy, ale ta była tak dobra, że opróżniłem paczkę w raptem dwa tygodnie.
-Najwyraźniej bez względu na sezonowe upodobania dobrze palona kawa i tak błyskawicznie ląduje w filiżance.
+Zimą zwykle preferuję bardziej klasyczne nuty niż owocowe jak tutaj, ale ta kawa była na tyle smaczna, że opróżniłem paczkę raptem w dwa tygodnie.
+Okazuje się, że bez względu na upodobania związane z porą roku dobra kawa i tak błyskawicznie zniknie.
 
 ![Lacava Colombia La Cabaña](/2026/02a.webp)
 ![Lacava Colombia La Cabaña](/2026/02b.webp)

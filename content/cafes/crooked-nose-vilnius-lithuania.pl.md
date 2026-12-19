@@ -22,7 +22,7 @@ Czarna kawa z przelewu urasta tu do rangi ceremonii.
 
 Menu stawia na prostotę bez żadnych kompromisów.
 Ani jedzenia, ani mleka, ani nawet espresso.
-W pogoni za puryzmem właściciele używają filtrów materiałowe zamiast papierowych.
+W pogoni za puryzmem właściciele używają filtrów materiałowych zamiast papierowych.
 
 |![Crooked Nose](/cafes/crooked-nose-2.jpg)|
 |:---:|

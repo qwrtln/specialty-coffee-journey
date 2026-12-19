@@ -7,15 +7,15 @@ cover:
 translated_from: 6f60106a1e667d05cc050f5e9d32bbc74a5c69df
 ---
 
-Zawsze miło odwiedzić kawiarnię, która sama pali swoje ziarna.
-W takich miejscach bariści są zwykle dobrze wyszkoleni i potrafią wydobyć z kawy, co w niej najlepsze.
+Miło odwiedzić kawiarnię, która sama wypala swoje ziarna.
+W takich miejscach bariści są zwykle dobrze wyszkoleni i potrafią wydobyć z kawy to, co w niej najlepsze.
 
-Obróbka honey zdarza się rzadko, dlatego trudno wyczuć, co ją wyróżnia.
-Tutaj pierwsze łyki były bardzo ciężkie i intensywne, ale z każdym kolejnym robiło się przyjemniej i dopiliśmy kawę, zanim zdążyła choćby przestygnąć.
+Obróbka *honey* trafia się rzadko, więc nie potrafię jeszcze wyczuć, co ją wyróżnia.
+W przypadku tej kawy pierwsze łyki były intensywne, wręcz pracochłonne. Ale z każdym kolejnym robiły się coraz lżejsze i przyjemniejsze. Dopiliśmy napoje, zanim zdążyły wystygnąć.
 
-Tak nam się spodobało, że postanowiliśmy zabrać paczkę do domu (chociaż nie przepadam za omniroastami).
-Takie historie często kończą się rozczarowaniem, bo w domu nie umiesz powtórzyć tego, co zrobił barista, ale tym razem udało mi się zaparzyć ją idealnie.
-Naprawdę bardzo dobra kawa, a nie tylko chwyt marketingowy.
+Kawa na tyle zrobiła na nas wrażenie, że postanowiliśmy zabrać paczkę do domu (chociaż nie przepadam za omniroastami).
+Takie historie często kończą się rozczarowaniem, bo w domu nie potrafię powtórzyć tego, co zrobił barista, ale tym razem udało mi się zaparzyć ją idealnie.
+Ziarno i palarnię oceniam wysoko.
 
 ![Tallat Rwanda Rugamba 205](/2026/06a.webp)
 ![Tallat Rwanda Rugamba 205](/2026/06b.webp)

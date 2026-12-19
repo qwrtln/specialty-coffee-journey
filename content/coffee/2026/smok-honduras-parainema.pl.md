@@ -7,16 +7,16 @@ cover:
 translated_from: b24e15134f05965c1d89ea6a2a8e3fa067d26b88
 ---
 
-Smok (nazwa mówi sama za siebie) to nowa palarnia.
-Postanowiłem dać jej szansę, choć ta kawa jest palona na granicy tego, jak ciemne palenie jeszcze toleruję (wolę jasne).
+Smok to nowa palarnia.
+Postanowiłem dać jej szansę, choć stopień palenia jest powyżej granicy moich preferencji.
 
-Projekt paczki łączy chyba trzy rzeczy: op art, pixel art (na skanach słabo je widać, bo są głównie na bokach i na dnie paczki) oraz zawieszki. Zawieszki to ciekawy pomysł i, przyznaję, ładnie wyglądają, ale praktyczne nie są, bo niepotrzebnie utrudniają otwieranie paczki.
+Projekt paczki łączy chyba trzy rzeczy: op art, pixel art (na skanach słabo je widać, bo są głównie na bokach i na dnie paczki) oraz zawieszki. Zawieszki to ciekawy pomysł. Wyglądają ładnie, ale nie są praktyczne, bo utrudniają otwieranie paczki.
 
-Grejpfruta i czarną porzeczkę, które obiecywała zawieszka, czułem wyraźnie.
-Ciemne palenie stłumiło owocowość, ale i tak wychodził z niej wyjątkowo pyszny Aeropress na lodzie, który zawsze wypijałem w 2–3 łapczywych łykach.
+Obiecanego grejpfruta i czarną porzeczkę czułem wyraźnie.
+Ciemne palenie stłumiło owocowość, ale i tak wychodził z niej wyjątkowo smaczny Aeropress na lodzie, który wypijałem w 2–3 haustach.
 
-Koncept „smokarty” (smok + karty) wzbudził we mnie mieszane uczucia.
-Do każdej paczki przyczepione są 2 karty (tutaj ósemka pik i ósemka trefl), które według strony palarni można wymienić na nagrody.
+Koncept „smokart” budzi we mnie mieszane uczucia.
+Do każdej paczki doczepione są dwie karty (tutaj ósemka pik i ósemka trefl), które według strony palarni można wymienić na nagrody.
 Nie przepadam za taką grywalizacją.
 
 ![Smok Honduras Parainema](/2026/07a.webp)

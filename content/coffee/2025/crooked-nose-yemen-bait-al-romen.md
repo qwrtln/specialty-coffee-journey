@@ -14,7 +14,7 @@ This one offered a very distinct flavor of rubus blackberries, which is a very r
 In addition, the coffee is packed in a playfully designed box that's a pure joy to interact with.
 
 This coffee absolutely delighted everyone I served it to.
-One of my friends even asked which coffee from his favorite roaster would come closest to this one, to which I sadly responded: "None."
+One of my friends even asked which coffee from his favorite roaster would come closest to this one, to which I sadly responded: "None." Quality has its price.
 
 Scans alone won't do the box justice.
 Here's a photo of the actual packaging:

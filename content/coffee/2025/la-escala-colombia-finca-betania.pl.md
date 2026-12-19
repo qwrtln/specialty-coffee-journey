@@ -8,8 +8,8 @@ cover:
 translated_from: f95473c87a50b795608944f53bf37e4598b1873f
 ---
 
-Nie mieści mi się w głowie, że na wyspie, która nie ma nawet miliona mieszkańców (za to pewnie dużo więcej turystów), popyt wystarcza, żeby utrzymać palarnię kawy specialty.
-W moim naparze trudno było znaleźć „naranja”, ale ogólne „frutos rojos” dobrze oddawało profil smaku: wyczuwalne były maliny i czerwona porzeczka.
+W głowie mi się nie mieści, że na wyspie, która nie ma nawet miliona mieszkańców (ale pewnie dużo więcej turystów), jest wystarczająco duży popyt, aby utrzymała się palarnia *specialty*.
+W mojej filiżance nie odnalazłem „naranja”, ale „frutos rojos” dobrze oddawało profil sensoryczny: wyczuwalne maliny i czerwona porzeczka.
 
 ![La Escala Colombia Finca Betania](/2025/25a.webp)
 ![La Escala Colombia Finca Betania](/2025/25b.webp)

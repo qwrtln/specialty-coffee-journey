@@ -10,7 +10,7 @@ translated_from: 0a6b074df8ff7f10092affeb236f8d848af49d46
 
 Prezent z zagranicy.
 Jakością nie dorównuje reszcie kaw z tej strony, ale świetnie sprawdzała się, gdy robiłem kilka rzeczy naraz.
-Na przykład przy pracy albo podczas służbowych rozmów online.
+Na przykład przy pracy albo podczas spotkań online.
 
 ![Kitchen Coffee Roasters Kenya Kirinyaga](/2025/13a.webp)
 ![Kitchen Coffee Roasters Kenya Kirinyaga](/2025/13b.webp)
