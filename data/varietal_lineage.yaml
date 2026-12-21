@@ -239,6 +239,11 @@ varietals:
     parents: [Timor, Caturra]
     note: Timor Hybrid 832/1 × Caturra, IHCAFE.
     source: https://varieties.worldcoffeeresearch.org/varieties/lempira
+  Ihcafe 90:
+    family: hybrids
+    parents: [Timor, Caturra]
+    note: Timor Hybrid 832/1 × Caturra, IHCAFE.
+    source: https://varieties.worldcoffeeresearch.org/varieties/ihcafe-90
   Sarchimor:
     family: hybrids
     parents: [Villa Sarchi, Timor]
