@@ -32,18 +32,17 @@
 {{- $pages = $pages | first $limit }}
 {{- end }}
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>{{ if or (eq .Title site.Title) (not .Title) }}{{ site.Title }}{{ else }}{{ i18n "rss_title" (dict "Title" .Title "Site" site.Title) }}{{ end }}</title>
     <link>{{ .Permalink }}</link>
     <description>{{ if or (eq .Title site.Title) (not .Title) }}{{ i18n "rss_description" (dict "Site" site.Title) }}{{ else }}{{ i18n "rss_description_in" (dict "Title" .Title "Site" site.Title) }}{{ end }}</description>
-    {{- with site.Params.images }}
+    {{- /* The query string bypasses 404s that feed readers cached before the icon existed. */}}
     <image>
       <title>{{ site.Title }}</title>
-      <url>{{ index . 0 | absURL }}</url>
-      <link>{{ index . 0 | absURL }}</link>
+      <url>{{ "apple-touch-icon.png?v=2" | absURL }}</url>
+      <link>{{ .Permalink }}</link>
     </image>
-    {{- end }}
     <generator>Hugo</generator>
     <language>{{ site.Language.Locale }}</language>{{ with $authorEmail }}
     <managingEditor>{{.}}{{ with $authorName }} ({{ . }}){{ end }}</managingEditor>{{ end }}{{ with $authorEmail }}
@@ -62,6 +61,10 @@
       {{- with $authorEmail }}<author>{{ . }}{{ with $authorName }} ({{ . }}){{ end }}</author>{{ end }}
       <guid>{{ .Permalink }}</guid>
       <description>{{ with .Description | html }}{{ . }}{{ else }}{{ .Summary | html }}{{ end -}}</description>
+      {{- with .Params.cover.image }}
+      {{- $cover := images.Config (path.Join "static" .) }}
+      <media:content url="{{ . | absURL }}" medium="image" type="image/webp" width="{{ $cover.Width }}" height="{{ $cover.Height }}"/>
+      {{- end }}
       {{- if and site.Params.ShowFullTextinRSS .Content }}
       <content:encoded>{{ (printf "<![CDATA[%s]]>" .Content) | safeHTML }}</content:encoded>
       {{- end }}

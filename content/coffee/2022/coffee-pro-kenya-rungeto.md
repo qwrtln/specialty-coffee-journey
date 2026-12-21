@@ -8,4 +8,3 @@ cover:
 ---
 ![Coffee Pro Kenya Rungeto](/2022/15a.jpg)
 ![Coffee Pro Kenya Rungeto](/2022/15b.jpg)
-![Coffee Pro Kenya Rungeto](/2022/15c.jpg)
