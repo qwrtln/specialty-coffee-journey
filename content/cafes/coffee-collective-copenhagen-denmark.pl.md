@@ -4,7 +4,7 @@ draft: false
 title: 'Coffee Collective Jægersborggade – Kopenhaga, Dania'
 cover:
     image: /mini/cafes/coffee-collective.webp
-translated_from: 9179646738199a2a95e2e47c2b518524bb1397fb
+translated_from: 5ca6e320f5bb192e2989dcaed6e22330a589afc5
 ---
 
 W spokojnej okolicy poza centrum kawiarnia zajmuje lokal przypominający przestronne mieszkanie w starej kamienicy.
@@ -23,6 +23,6 @@ Atmosfera przypomina bardziej domówkę niż kawiarnię – poznawanie innych go
 
 Imprezowy klimat narasta, gdy w poszukiwaniu toalety przeciskasz się między ludźmi i kluczysz przez kolejne pokoje i drzwi.
 Żeby wpasować się w tę atmosferę, wybraliśmy jedną z ich kaw premium.
-Była tak smaczna, że [zabraliśmy paczkę do domu](/pl/coffee/2023/coffee-collective-bolivia-takesi).
+Była tak smaczna, że [zabraliśmy paczkę do domu.](/pl/coffee/2023/coffee-collective-bolivia-takesi)
 
 Chcesz się poczuć jak na domówce? Zajrzyj tutaj.

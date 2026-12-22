@@ -4,10 +4,10 @@ title: 'Roastains Kolumbia Candy Maze'
 tags: ["Poland", "Roastains", "Colombia", "Thermal Shock", "2026", "Red Bourbon"]
 cover:
     image: /mini/2026/12a.webp
-translated_from: fa5130ac691262314743fafd50b0dd2aae8f1894
+translated_from: 101124be2ed80dea2ab4496ec07bc524681bef18
 ---
 
-O tej palarni wiem [już od jakiegoś czasu](/pl/coffee/2021/roastains-kenya-red-fizz/), ale na tę kawę trafiłem w lokalnej kawiarni, gdzie parzono ją w V60.
+O tej palarni wiem [już od jakiegoś czasu,](/pl/coffee/2021/roastains-kenya-red-fizz/) ale na tę kawę trafiłem w lokalnej kawiarni, gdzie parzono ją w V60.
 Smakowała jak… paczka żelek.
 Naprawdę.
 Dokładnie tak, jak napisano na paczce.

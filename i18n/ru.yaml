@@ -51,3 +51,13 @@
   translation: "Происхождение не подтверждено"
 - id: tree_ancestor
   translation: "Предок, не тег"
+
+# Bag wall (layouts/bag-wall.html)
+- id: wall_gravity
+  translation: "Гравитация"
+- id: wall_order
+  translation: "Порядок пачек"
+- id: wall_date
+  translation: "По дате"
+- id: wall_roaster
+  translation: "По обжарщикам"

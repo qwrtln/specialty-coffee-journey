@@ -15,7 +15,7 @@ Na przykład przy pracy albo podczas spotkań online.
 ![Kitchen Coffee Roasters Kenya Kirinyaga](/2025/13a.webp)
 ![Kitchen Coffee Roasters Kenya Kirinyaga](/2025/13b.webp)
 
-P.S. Rzadko mam okazję próbować ich kawy, ale wygląda na to, że za każdym razem zmieniają projekt [swoich paczek](/pl/tags/kitchen-coffee-roasters/).
+P.S. Rzadko mam okazję próbować ich kawy, ale wygląda na to, że za każdym razem zmieniają projekt [swoich paczek.](/pl/tags/kitchen-coffee-roasters/)
 Co ciekawe, sądząc po naklejce na spodzie paczki, Białoruś nakłada akcyzę na kawę specialty.
 
 ![Kitchen Coffee Roasters Kenya Kirinyaga](/2025/13c.webp)

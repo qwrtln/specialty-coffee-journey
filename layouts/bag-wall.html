@@ -1,0 +1,55 @@
+{{- define "main" }}
+<header class="page-header">
+    <h1>{{ .Title }}</h1>
+</header>
+
+{{- $roasters := hugo.Data.tag_categories.categories.roaster.tags }}
+{{- $outlines := slice }}
+<div class="bag-wall">
+    <div class="bag-controls" hidden>
+        {{- /* The symbol of gravity: the letter g as a vector. */}}
+        <label title="{{ i18n "wall_gravity" }}">
+            <input type="checkbox" checked autocomplete="off" aria-label="{{ i18n "wall_gravity" }}">
+            <svg viewBox="0 0 62 100" fill="currentColor" aria-hidden="true">
+              <path d="M56.1 29.3 46.9 76.4Q44.8 87.2 38.1 92.3Q31 98 20.8 98Q16.1 98 11.9 97.2Q7.6 96.3 4 94.6L5.9 84.5H10.3Q10.2 89.1 12.8 91.3Q15.6 93.6 21.2 93.6Q28.5 93.6 32.6 89.4Q36.7 85.4 38.6 76.4L39.9 69.9Q36.5 74.5 32.4 76.6Q28.1 78.7 22.8 78.7Q14.8 78.7 10.9 73.3Q8.4 69.8 8.1 65.3Q7.9 62.1 8.5 59.2Q11.8 43.1 22.7 35Q32.2 28 43.2 28Q53.2 27.9 56.1 29.3ZM46.8 34.1Q46.8 32.5 41.9 32.6Q33 32.6 26.5 39.4Q19.9 46.3 17.3 58.6Q16.6 62.4 16.9 65.1Q17 67.9 18.2 69.7Q20.4 73.5 26.2 73.5Q32.5 73.5 36.7 69Q40.9 64.4 42.7 55.7L43.6 51Z"/>
+              <path d="M6 12H57M49 4 58 12 49 20" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </label>
+        <div class="view-switch" role="group" aria-label="{{ i18n "wall_order" }}">
+            <button type="button" data-sort="date" aria-pressed="true">{{ i18n "wall_date" }}</button>
+            <button type="button" data-sort="roaster" aria-pressed="false">{{ i18n "wall_roaster" }}</button>
+        </div>
+    </div>
+
+    <div class="bag-stage">
+    {{- /* Hides the list until bag-wall.js has given the bags their places. */}}
+    <script>document.currentScript.parentElement.classList.add("live", "drawn");</script>
+    <div class="sprites" aria-hidden="true"></div>
+    <ul class="bags">
+    {{- range (where site.RegularPages "Section" "coffee").ByDate.Reverse }}
+        {{- /* Cover /mini/2023/11a.webp is bag 2023/11a. scripts/cut-out-bag makes its files. */}}
+        {{- $bag := strings.TrimSuffix (path.Ext .Params.cover.image) (strings.TrimPrefix "/mini/" .Params.cover.image) }}
+        {{- $cutout := resources.Get (printf "cutouts/%s.webp" $bag) }}
+        {{- $outline := resources.Get (printf "cutouts/%s.json" $bag) }}
+        {{- $height := index hugo.Data.bag_heights $bag }}
+        {{- if not (and $cutout $outline $height) }}
+            {{- errorf "layouts/bag-wall.html: %s: no cutout, outline or height for bag %s: run scripts/cut-out-bag %s" .File.Path $bag $bag }}
+        {{- else }}
+        {{- $outlines = $outlines | append (transform.Unmarshal $outline) }}
+        <li data-roaster="{{ delimit (intersect $roasters .Params.tags) ", " }}" data-height="{{ $height }}" data-cover="{{ .Params.cover.image }}" style="--height: {{ $height }}">
+            <a href="{{ .RelPermalink }}" title="{{ .Title }}">
+                <img src="{{ $cutout.RelPermalink }}" width="{{ $cutout.Width }}" height="{{ $cutout.Height }}" alt="{{ .Title }}" loading="lazy">
+            </a>
+        </li>
+        {{- end }}
+    {{- end }}
+    </ul>
+    </div>
+
+    <div class="preview-card" hidden><a class="preview-card-item"></a></div>
+    {{- /* In the order of the list. */}}
+    <script type="application/json" id="bag-outlines">{{ $outlines | jsonify | safeJS }}</script>
+</div>
+
+{{ partial "page-assets.html" (slice "css/world-map.css" "css/tags.css" "css/bag-wall.css" "js/extended/bag-wall.js") }}
+{{- end }}

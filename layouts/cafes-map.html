@@ -76,9 +76,9 @@
     </div>
 
     {{- range $i, $city := $cities }}
-    <div class="cafe-card" id="cafe-card-{{ $i }}" hidden>
+    <div class="preview-card" id="cafe-card-{{ $i }}" hidden>
         {{- range $city.pages }}
-        <a href="{{ .RelPermalink }}" class="cafe-card-item">
+        <a href="{{ .RelPermalink }}" class="preview-card-item">
             {{- with .Params.cover.image }}
             <img src="{{ . }}" alt="" loading="lazy">
             {{- end }}

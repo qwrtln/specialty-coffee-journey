@@ -1,4 +1,4 @@
-/* /tags/, /tags/map/ and /tags/tree/ pages. */
+/* /tags/, /tags/map/ and /tags/tree/ pages; .view-switch also on /coffee/wall/. */
 .tag-category {
     margin-bottom: 2rem;
 }
@@ -19,19 +19,26 @@
     border-radius: 8px;
     overflow: hidden;
 }
-.view-switch a {
+.view-switch[hidden] {
+    display: none;
+}
+.view-switch a,
+.view-switch button {
     padding: 0.35rem 1rem;
     font-size: 0.9rem;
     color: var(--secondary);
 }
-.view-switch a + a {
+.view-switch a + a,
+.view-switch button + button {
     border-left: 1px solid var(--border);
 }
-.view-switch a[aria-current] {
+.view-switch a[aria-current],
+.view-switch button[aria-pressed="true"] {
     background: var(--tertiary);
     color: var(--primary);
 }
-.view-switch a:focus-visible {
+.view-switch a:focus-visible,
+.view-switch button:focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: -2px;
 }

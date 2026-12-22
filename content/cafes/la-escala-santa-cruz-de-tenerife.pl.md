@@ -4,7 +4,7 @@ draft: false
 title: 'La Escala – Santa Cruz de Tenerife, Hiszpania'
 cover:
     image: /mini/cafes/la-escala.webp
-translated_from: dd57def34b713a1708dfa159d349bc52649c5712
+translated_from: 21b5074d747e46ea0cff3e12cd3d65401ad62734
 ---
 
 Bardzo często kawa specialty to wskaźnik jakości.
@@ -53,7 +53,7 @@ Jedzenie przygotowują na piętrze, gdzie goście nie mają wstępu.
 |:---:|
 |*Worki z surowym ziarnem to materiał działającej palarni, nie ozdoba.*|
 
-Szczególnie zasmakowała nam kawa z Kolumbii w obróbce anaerobowej. Zdecydowaliśmy się [zabrać paczkę do domu](/pl/coffee/2025/la-escala-colombia-finca-betania).
+Szczególnie zasmakowała nam kawa z Kolumbii w obróbce anaerobowej. Zdecydowaliśmy się [zabrać paczkę do domu.](/pl/coffee/2025/la-escala-colombia-finca-betania)
 Najbardziej ujęło nas to, jak szczęśliwa jest obsługa: widać było, że naprawdę lubią to, co robią.
 W branży, w której taki widok to niestety rzadkość, to miejsce rozgrzewa serce.
 

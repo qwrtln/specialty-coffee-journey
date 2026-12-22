@@ -51,3 +51,13 @@
   translation: "Niepewne pochodzenie"
 - id: tree_ancestor
   translation: "Przodek, nie tag"
+
+# Bag wall (layouts/bag-wall.html)
+- id: wall_gravity
+  translation: "Grawitacja"
+- id: wall_order
+  translation: "Kolejność paczek"
+- id: wall_date
+  translation: "Sortuj po dacie"
+- id: wall_roaster
+  translation: "Grupuj palarnie"

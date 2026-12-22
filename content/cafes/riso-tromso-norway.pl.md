@@ -4,7 +4,7 @@ draft: false
 title: 'Risø – Tromsø, Norwegia'
 cover:
     image: /mini/cafes/riso.webp
-translated_from: cad6438fcc04d0675538caee1c9344ed3d0a139e
+translated_from: d6746235180c61d621d91820bc11176ce628e928
 ---
 
 W zimowym półmroku za kołem podbiegunowym, i to w tak małym mieście jak Tromsø, nie spodziewałem się trafić na kawiarnię specialty.
@@ -18,4 +18,4 @@ Punktualnie o 10:00, ledwie gospodarz przekręcił klucz w drzwiach, goście ju�
 Na śniadanie i kawę z Chemexa trzeba było trochę poczekać, ale w przytulnym drewnianym wnętrzu – idealnie pasującym do zaśnieżonego krajobrazu za oknem – czas mijał spokojnie i przyjemnie.
 W oczy rzucały się Chemexy na niemal każdym stoliku – rzadko spotykane i imponujące przywiązanie do przelewów, zarówno baristów, jak i klientów.
 
-Po nienagannym śniadaniu po raz pierwszy spróbowaliśmy Drop Coffee – dobrze zbalansowanej kawy, która przekonała nas, żeby [zabrać paczkę do domu](/pl/coffee/2022/drop-coffee-kenya-kamwangi).
+Po nienagannym śniadaniu po raz pierwszy spróbowaliśmy Drop Coffee – dobrze zbalansowanej kawy, która przekonała nas, żeby [zabrać paczkę do domu.](/pl/coffee/2022/drop-coffee-kenya-kamwangi)

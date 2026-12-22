@@ -57,3 +57,13 @@
   translation: "Uncertain parentage"
 - id: tree_ancestor
   translation: "Ancestor, not a tag"
+
+# Bag wall (layouts/bag-wall.html)
+- id: wall_gravity
+  translation: "Gravity"
+- id: wall_order
+  translation: "Order of the bags"
+- id: wall_date
+  translation: "Sort by date"
+- id: wall_roaster
+  translation: "Group by roaster"

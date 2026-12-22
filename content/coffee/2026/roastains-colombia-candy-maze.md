@@ -6,7 +6,7 @@ cover:
     image: /mini/2026/12a.webp
 ---
 
-I've been aware of the existence of the roaster [for a while now](/coffee/2021/roastains-kenya-red-fizz/), but I encountered this coffee at a local cafe, brewed in a V60.
+I've been aware of the existence of the roaster [for a while now,](/coffee/2021/roastains-kenya-red-fizz/) but I encountered this coffee at a local cafe, brewed in a V60.
 The coffee tasted like... a bag of gummy bears.
 Yes, really.
 Exactly like the bag says.

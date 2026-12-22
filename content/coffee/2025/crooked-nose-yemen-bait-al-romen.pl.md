@@ -8,7 +8,7 @@ cover:
 translated_from: d4b3af22ed882abf57399f8d1f86ed5b4dba29d6
 ---
 
-Właściciele tej palarni prowadzili kiedyś [najbardziej purystyczną kawiarnię](/pl/cafes/crooked-nose-vilnius-lithuania/), w jakiej byłem.
+Właściciele tej palarni prowadzili kiedyś [najbardziej purystyczną kawiarnię,](/pl/cafes/crooked-nose-vilnius-lithuania/) w jakiej byłem.
 Kawiarni już nie ma, ale ich pasję i bezkompromisowe podejście do jakości wciąż czuć w ziarnach, które wypalają.
 
 Kawę z Jemenu trudno zdobyć.

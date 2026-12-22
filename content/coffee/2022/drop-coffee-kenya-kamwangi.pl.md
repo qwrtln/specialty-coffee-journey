@@ -5,10 +5,10 @@ title: 'Drop Coffee Kenia Kamwangi'
 tags: ["Sweden", "Drop Coffee", "Kenya", "Washed", "2021", "SL28", "SL34"]
 cover:
     image: /mini/2022/02c.webp
-translated_from: 4abe0fd655496f3e4d99262d5a07a823fd0ece35
+translated_from: 18b56419e2be9e8686144fe892af77d3b4382f52
 ---
 
-Moja pierwsza przygoda z Drop Coffee zaczęła się w [norweskiej kawiarni](/pl/cafes/riso-tromso-norway).
+Moja pierwsza przygoda z Drop Coffee zaczęła się w [norweskiej kawiarni.](/pl/cafes/riso-tromso-norway)
 Jakość kawy była dokładnie taka, jak obiecuje tekst na pudełku. Ta palarnia poważnie podchodzi do swojego rzemiosła.
 
 ![Drop Coffee Kenya Kamwangi](/2022/02a.jpg)

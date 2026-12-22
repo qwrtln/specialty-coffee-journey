@@ -1,0 +1,158 @@
+/* /coffee/wall/ page. */
+
+.bag-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: 1rem;
+}
+.bag-controls[hidden] {
+    display: none;
+}
+.bag-controls label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+}
+.bag-controls input {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--map-bin-3);
+}
+.bag-controls label svg {
+    display: block;
+    height: 1.7rem;
+}
+.bag-controls .view-switch {
+    margin-bottom: 0;
+}
+
+/* --edge: a faint edge keeps white bags visible on white and black ones on dark. */
+.bag-stage {
+    --edge: rgb(0 0 0 / 0.4);
+    /* Pixels per millimeter. bag-wall.js sets it, so that a bag has one size in the pile and in order. */
+    --scale: 0.5px;
+}
+[data-theme="dark"] .bag-stage {
+    --edge: rgb(255 255 255 / 0.4);
+}
+.bag-stage .sprites {
+    display: none;
+}
+
+/* Without JavaScript: a plain list in rows. */
+.bags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* With JavaScript the stage covers the whole page, behind everything else on it. */
+.main:has(.live) {
+    position: static;
+}
+.live {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    overflow: clip;
+    /* A long press picks a bag up. */
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+.live .bags {
+    display: block;
+    height: 100%;
+}
+.live .bags li {
+    position: absolute;
+}
+body:has(.live) :is(.header, .page-header, .bag-controls, .footer) {
+    position: relative;
+    z-index: 1;
+    /* Bags can be reached between the links and buttons. */
+    pointer-events: none;
+}
+body:has(.live) :is(.header, .bag-controls, .footer) :is(a, button, label, summary) {
+    pointer-events: auto;
+}
+
+.bags a {
+    display: block;
+    transition: transform 0.2s ease;
+}
+.bags img {
+    width: auto;
+    height: calc(var(--height) * var(--scale));
+    filter: drop-shadow(0 0 1px var(--edge));
+}
+.bags li:hover,
+.bags li:focus-within {
+    z-index: 1;
+}
+.bags a:hover,
+.bags a.active,
+.bags a:focus-visible {
+    transform: scale(1.12);
+}
+.bags a:focus-visible {
+    outline: 2px solid var(--primary);
+}
+.moving .bags {
+    pointer-events: none;
+}
+
+/* In the pile, each link lies invisibly over its bag, for keyboards and screen readers. */
+.drawn .sprites {
+    display: block;
+    position: absolute;
+    inset: 0;
+    /* Chromium otherwise compares every moving bag with every link of the list, in each frame. */
+    will-change: transform;
+}
+.sprites canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    will-change: transform;
+}
+.drawn .bags li {
+    position: static;
+}
+.drawn .bags a {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: none;
+}
+/* The bag under the mouse: its link covers the stage, so every kind of click is a real link click. */
+.drawn .bags a.under {
+    inset: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    transform: none !important;
+    pointer-events: auto;
+}
+.drawn.dragging,
+.drawn.dragging .bags a {
+    cursor: grabbing;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bags a {
+        transition: none;
+    }
+}

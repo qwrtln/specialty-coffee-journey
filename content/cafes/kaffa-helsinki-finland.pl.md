@@ -20,7 +20,7 @@ Kawiarnia regularnie organizuje szkolenia i warsztaty dla miłośników kawy.
 Niestety na czas naszej wizyty nic nie zaplanowano.
 
 Najbardziej wyróżnia ją świetna kawa parzona ręcznie – i to w bardzo rozsądnych cenach.
-Smakowała nam tak bardzo, że już po pierwszym łyku postanowiliśmy [kupić paczkę](/pl/coffee/2024/kaffa-colombia-el-refugio).
+Smakowała nam tak bardzo, że już po pierwszym łyku postanowiliśmy [kupić paczkę.](/pl/coffee/2024/kaffa-colombia-el-refugio)
 
 |![Kaffa style](/cafes/kaffa-2.webp)|
 |:---:|

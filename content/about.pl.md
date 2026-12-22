@@ -5,14 +5,14 @@ disableShare: true
 build:
   render: always
   list: false
-translated_from: c0e89e3b15a4452d0be654f130491829692bdf6e
+translated_from: feca9c1ea4b76bd5f4afb0bee906389b52e5bb96
 ---
 ### ![](/icons/coffee-cup.svg) Cześć, jestem Andrzej, kawowy hobbysta. Moja podróż kawowa:
  - Zaznajomiony ze światem specialty w 2012
  - Parzę w domu od 2020
  - Skrybuję tutaj od 2025
 
-Nowe wpisy możesz śledzić [kanałem RSS](/pl/index.xml). Aby się ze mną skontaktować, napisz maila (emotikonkę zastąp odpowiednim znakiem):
+Nowe wpisy możesz śledzić [kanałem RSS.](/pl/index.xml) Aby się ze mną skontaktować, napisz maila (emotikonkę zastąp odpowiednim znakiem):
 `coffee ☕ qwrtln.nl`
 
 Jest tu też moja osobista [tier lista](/pl/roaster-tier-list) palarni.

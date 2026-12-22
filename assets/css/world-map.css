@@ -1,9 +1,10 @@
-/* World maps on /tags/map/ and /cafes/map/, colors also on /tags/tree/. */
+/* World maps on /tags/map/ and /cafes/map/, colors also on /tags/tree/, .preview-card also on /coffee/wall/. */
 
 /* Darker = more posts, both themes. */
 .tags-map,
 .tags-tree,
-.cafe-map {
+.cafe-map,
+.bag-wall {
     --map-land: #e8e8e8;
     --map-bin-1: #d9b98c;
     --map-bin-2: #c0935f;
@@ -13,7 +14,8 @@
 }
 [data-theme="dark"] .tags-map,
 [data-theme="dark"] .tags-tree,
-[data-theme="dark"] .cafe-map {
+[data-theme="dark"] .cafe-map,
+[data-theme="dark"] .bag-wall {
     --map-land: #2a2b2e;
     --map-bin-1: #e8d0ac;
     --map-bin-2: #cfa673;
@@ -110,7 +112,7 @@ body:has(.full-bleed) {
 .cafe-marker:focus {
     outline: none;
 }
-.cafe-card {
+.preview-card {
     position: fixed;
     z-index: 10;
     display: flex;
@@ -124,10 +126,10 @@ body:has(.full-bleed) {
     border-radius: 8px;
     box-shadow: 0 4px 16px rgb(0 0 0 / 0.15);
 }
-.cafe-card[hidden] {
+.preview-card[hidden] {
     display: none;
 }
-.cafe-card-item {
+.preview-card-item {
     display: flex;
     flex-direction: column;
     gap: 0.35rem;
@@ -135,14 +137,14 @@ body:has(.full-bleed) {
     font-size: 0.9rem;
     line-height: 1.3;
 }
-.cafe-card-item img {
+.preview-card-item img {
     width: 100%;
     aspect-ratio: 3 / 2;
     object-fit: cover;
     border-radius: 4px;
     background: var(--map-land);
 }
-.cafe-card-item:hover span {
+.preview-card-item:hover span {
     text-decoration: underline;
 }
 

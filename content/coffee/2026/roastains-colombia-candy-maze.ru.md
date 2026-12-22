@@ -4,10 +4,10 @@ title: 'Roastains Колумбия Candy Maze'
 tags: ["Poland", "Roastains", "Colombia", "Thermal Shock", "2026", "Red Bourbon"]
 cover:
     image: /mini/2026/12a.webp
-translated_from: fa5130ac691262314743fafd50b0dd2aae8f1894
+translated_from: 101124be2ed80dea2ab4496ec07bc524681bef18
 ---
 
-Об этом обжарщике я знаю [уже давно](/ru/coffee/2021/roastains-kenya-red-fizz/), но на этот кофе наткнулся в местной кофейне, где его заваривали в V60.
+Об этом обжарщике я знаю [уже давно,](/ru/coffee/2021/roastains-kenya-red-fizz/) но на этот кофе наткнулся в местной кофейне, где его заваривали в V60.
 На вкус он был как… пачка мармеладных мишек.
 Да, правда.
 Ровно как написано на пачке.

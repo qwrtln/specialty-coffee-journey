@@ -24,6 +24,6 @@ In fact, securing a spot requires social interaction - we found ourselves asking
 
 The party-like ambiance intensifies as you navigate through multiple rooms and doorways while searching for the restroom.
 We decided to match this unique atmosphere by selecting one of their premium coffee offerings.
-The quality impressed us so much that we [took a bag home](/coffee/2023/coffee-collective-bolivia-takesi).
+The quality impressed us so much that we [took a bag home.](/coffee/2023/coffee-collective-bolivia-takesi)
 
 Visit for exceptional coffee served in a genuinely homey atmosphere.

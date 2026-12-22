@@ -1,0 +1,286 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = "==3.12.*"
+# dependencies = ["rembg[cpu]", "numpy", "scipy", "pillow", "scikit-image"]
+# ///
+"""Cut a bag out of its cover: static/mini/2026/08a.webp to assets/cutouts/2026/08a.webp.
+
+layouts/bag-wall.html needs three things for every coffee post, and this script
+writes all of them:
+
+    assets/cutouts/2026/08a.webp  the cutout
+    assets/cutouts/2026/08a.json  its outline, for the collisions in the pile
+    data/bag_heights.yaml         the real height of the bag in millimeters
+
+Usage: scripts/cut-out-bag 2026/08a [--height MM] [--outline outline.json] [--check DIR]
+
+The height comes from the scan static/2026/08a.webp, whose full width is 210 mm.
+A photo or a cropped scan has no known scale: measure or estimate the bag and
+pass --height. A height that is already in the file stays unless you pass --height.
+
+Without --outline two segmentation models find the bag. They are downloaded to
+~/.u2net on the first run (about 400 MB). Shadows, white bags on the white
+scanner lid and gaps in boxes can fool them, so always look at the check image:
+
+    DIR/2026-08a-check.png  cover with a grid | cutout on dark | cutout on magenta
+
+If the cutout differs from the cover, trace the bag by hand and pass the outline:
+
+    {"parts": [[[x, y], ...], ...], "holes": [[[x, y], ...], ...]}
+
+Coordinates are the numbers of the grid. "parts" is the bag and anything beside
+it, "holes" (optional) is background seen through it, such as a handle.
+"""
+
+import argparse
+import json
+import re
+import tempfile
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw
+from scipy import ndimage
+from skimage.measure import approximate_polygon, find_contours
+
+ROOT = Path(__file__).resolve().parent.parent
+MODELS = ("isnet-general-use", "birefnet-general-lite")
+# The mask and the grid use the cover scaled to this height.
+HEIGHT = 1000
+# Twice the size of a bag on the wall.
+CUTOUT_SIZE = (320, 440)
+HEIGHTS = ROOT / "data" / "bag_heights.yaml"
+# Pixel widths of a scan of the full scanner glass, at 300 and 600 dpi.
+FULL_SCAN_WIDTHS = (2480, 4926)
+FULL_SCAN_MM = 210
+# Outline coordinates are thousandths of the cutout's height.
+OUTLINE_UNITS = 1000
+# Largest simplification error of the outline, in the same units: about 0.6 mm.
+OUTLINE_TOLERANCE = 3
+# Planck.js allows no more corners in one convex part.
+MAX_CORNERS = 12
+# Part of the bag's area that its convex parts may add. Fewer parts make the page faster.
+MAX_FILLED = 0.01
+# Below this overlap at least one model is wrong.
+MIN_AGREEMENT = 0.93
+MAGENTA = (255, 0, 255)
+DARK = (29, 30, 32)
+
+
+def disk(radius):
+    y, x = np.ogrid[-radius : radius + 1, -radius : radius + 1]
+    return x * x + y * y <= radius * radius
+
+
+def find_bag(image):
+    from rembg import new_session, remove
+
+    masks = []
+    for model in MODELS:
+        session = new_session(model, providers=["CPUExecutionProvider"])
+        mask = np.asarray(remove(image, session=session, only_mask=True)) > 127
+        masks.append(ndimage.binary_fill_holes(mask))
+    agreement = (masks[0] & masks[1]).sum() / max(1, (masks[0] | masks[1]).sum())
+    print(f"models agree on {agreement:.0%}" + ("" if agreement >= MIN_AGREEMENT else ": expect a wrong outline"))
+
+    bag = ndimage.binary_opening(masks[0] | masks[1], disk(3))
+    labels, count = ndimage.label(bag)
+    if not count:
+        raise SystemExit("no bag found: trace it and use --outline")
+    bag = labels == 1 + np.argmax(ndimage.sum(bag, labels, range(1, count + 1)))
+    # The models keep a thin rim of background.
+    bag = ndimage.binary_erosion(bag, disk(2))
+    return Image.fromarray((ndimage.gaussian_filter(bag.astype(float), 1) * 255).astype("uint8"))
+
+
+def draw_outline(outline, size):
+    scale = 4
+    mask = Image.new("L", (size[0] * scale, size[1] * scale))
+    draw = ImageDraw.Draw(mask)
+    for polygons, fill in ((outline["parts"], 255), (outline.get("holes", []), 0)):
+        for polygon in polygons:
+            draw.polygon([(x * scale, y * scale) for x, y in polygon], fill=fill)
+    return mask.resize(size, Image.LANCZOS)
+
+
+def turn(a, b, c):
+    """Positive when a, b, c turn the same way as the outline."""
+    return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+
+
+def doubled_area(points):
+    return sum(a[0] * b[1] - a[1] * b[0] for a, b in zip(points, points[1:] + points[:1]))
+
+
+def triangulate(points):
+    """Ear clipping. Takes the ear with the widest smallest angle, to avoid slivers."""
+
+    def quality(a, b, c):
+        return turn(a, b, c) / max((u[0] - v[0]) ** 2 + (u[1] - v[1]) ** 2 for u, v in ((a, b), (b, c), (c, a)))
+
+    left, triangles = list(range(len(points))), []
+    while len(left) > 2:
+        ears = []
+        for k, j in enumerate(left):
+            i, l = left[k - 1], left[(k + 1) % len(left)]
+            a, b, c = points[i], points[j], points[l]
+            if turn(a, b, c) == 0:
+                ears.append((0, k, None))  # on a straight line: drop the corner
+            elif turn(a, b, c) > 0 and not any(
+                turn(a, b, points[m]) >= 0 and turn(b, c, points[m]) >= 0 and turn(c, a, points[m]) >= 0
+                for m in left
+                if m not in (i, j, l)
+            ):
+                ears.append((quality(a, b, c), k, [i, j, l]))
+        if not ears:
+            raise ValueError("the outline crosses itself")
+        _, k, triangle = max(ears, key=lambda ear: ear[0])
+        if triangle:
+            triangles.append(triangle)
+        left.pop(k)
+    return triangles
+
+
+def hull(points, corners):
+    """Convex hull of some of the corners."""
+
+    def half(order):
+        chain = []
+        for k in order:
+            while len(chain) > 1 and turn(points[chain[-2]], points[chain[-1]], points[k]) <= 0:
+                chain.pop()
+            chain.append(k)
+        return chain[:-1]
+
+    order = sorted(set(corners), key=lambda k: points[k])
+    return half(order) + half(order[::-1])
+
+
+def convex_parts(points, triangles):
+    """Joins triangles to as few convex parts as possible. They may fill small dents."""
+
+    def size(part):
+        return doubled_area([points[k] for k in part])
+
+    parts = triangles
+    spare = MAX_FILLED * doubled_area(points)
+    while True:
+        joins = []
+        for i, s in enumerate(parts):
+            for j, t in enumerate(parts[:i]):
+                joined = hull(points, s + t)
+                if len(joined) <= MAX_CORNERS:
+                    joins.append((size(joined) - size(s) - size(t), i, j, joined))
+        if not joins or min(joins)[0] > spare:
+            return parts
+        filled, i, j, joined = min(joins)
+        spare -= max(0, filled)
+        parts = [part for k, part in enumerate(parts) if k not in (i, j)] + [joined]
+
+
+def trace(cutout):
+    """Outline of the cutout: its corners, and convex parts as lists of corner numbers."""
+    alpha = np.pad(np.asarray(cutout.getchannel("A"), dtype=float), 1)
+    rings = [ring[:, ::-1] - 0.5 for ring in find_contours(alpha, 127.5)]  # -1 for the padding, +0.5 to pixel edges
+    ring = max(rings, key=lambda r: abs(doubled_area(r.tolist()))) * OUTLINE_UNITS / cutout.height
+    ring = ring[:-1]
+    if doubled_area(ring.tolist()) < 0:
+        ring = ring[::-1]
+    # Start at a real corner, because the start always stays in the outline.
+    ring = np.roll(ring, -int(np.argmin(ring.sum(axis=1))), axis=0)
+    ring = np.vstack([ring, ring[:1]])
+    tolerance = OUTLINE_TOLERANCE
+    while tolerance > 0.5:
+        # Whole numbers keep turn() exact.
+        points = [tuple(p) for p in np.rint(approximate_polygon(ring, tolerance)[:-1]).astype(int).tolist()]
+        points = [p for i, p in enumerate(points) if p != points[i - 1]]
+        try:
+            triangles = triangulate(points)
+            if sum(doubled_area([points[i] for i in triangle]) for triangle in triangles) == doubled_area(points):
+                return {"points": points, "parts": convex_parts(points, triangles)}
+        except ValueError:
+            pass
+        tolerance /= 2
+    raise SystemExit("cannot trace the outline of the cutout: it crosses itself")
+
+
+def save_outline(cutout, path):
+    path.write_text(json.dumps(trace(cutout), separators=(",", ":")) + "\n")
+
+
+def known_height(bag):
+    found = re.search(rf"^{re.escape(bag)}: *([\d.]+)", HEIGHTS.read_text(), re.M)
+    return float(found[1]) if found else None
+
+
+def save_height(bag, height):
+    lines = HEIGHTS.read_text().splitlines()
+    comments = [line for line in lines if line.startswith("#")]
+    bags = [line for line in lines if not line.startswith("#") and not line.startswith(f"{bag}:")]
+    HEIGHTS.write_text("\n".join(comments + sorted([*bags, f"{bag}: {height:g}"])) + "\n")
+
+
+def on_color(cutout, color):
+    image = Image.new("RGB", cutout.size, color)
+    image.paste(cutout, mask=cutout)
+    return image
+
+
+def with_grid(image):
+    image = image.copy()
+    draw = ImageDraw.Draw(image)
+    for axis, length in enumerate(image.size):
+        for at in range(0, length, 50):
+            line = [(at, 0), (at, image.height)] if axis == 0 else [(0, at), (image.width, at)]
+            draw.line(line, fill=(230, 60, 60) if at % 100 == 0 else (120, 170, 230))
+            if at % 100 == 0:
+                draw.text((at + 3, 2) if axis == 0 else (2, at + 2), str(at), fill=(200, 0, 0))
+    return image
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("bag", help="<year>/<name> of the cover, for example 2026/08a")
+    parser.add_argument("--outline", type=Path, help="JSON file with a hand-traced outline")
+    parser.add_argument("--check", type=Path, default=Path(tempfile.gettempdir()), help="directory for the check image")
+    parser.add_argument("--height", type=float, help="real height of the bag in mm, for a photo or a cropped scan")
+    args = parser.parse_args()
+
+    # Before the slow part, so that a missing --height shows at once.
+    height = args.height or known_height(args.bag)
+    if not height:
+        scan_width = Image.open(ROOT / "static" / f"{args.bag}.webp").width
+        if scan_width not in FULL_SCAN_WIDTHS:
+            parser.error(f"static/{args.bag}.webp is {scan_width} px wide, not a full scan: pass --height")
+
+    cover = Image.open(ROOT / "static" / "mini" / f"{args.bag}.webp").convert("RGB")
+    cover = cover.resize((round(cover.width * HEIGHT / cover.height), HEIGHT), Image.LANCZOS)
+    if args.outline:
+        mask = draw_outline(json.loads(args.outline.read_text()), cover.size)
+    else:
+        mask = find_bag(cover)
+    cutout = cover.copy()
+    cutout.putalpha(mask)
+
+    check = Image.new("RGB", (cover.width * 3, HEIGHT))
+    for i, image in enumerate((with_grid(cover), on_color(cutout, DARK), on_color(cutout, MAGENTA))):
+        check.paste(image, (i * cover.width, 0))
+    check_path = args.check / f"{args.bag.replace('/', '-')}-check.png"
+    check.save(check_path)
+
+    box = mask.getbbox()
+    height = height or round((box[3] - box[1]) * FULL_SCAN_MM / cover.width)
+    cutout = cutout.crop(box)
+    cutout.thumbnail(CUTOUT_SIZE, Image.LANCZOS)
+    output = ROOT / "assets" / "cutouts" / f"{args.bag}.webp"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    cutout.save(output, quality=82, method=6, alpha_quality=95)
+    # From the saved file: compression changes the edge a little.
+    outline = output.with_suffix(".json")
+    save_outline(Image.open(output), outline)
+    save_height(args.bag, height)
+    print(f"cutout:  {output}\noutline: {outline}\nheight:  {height:g} mm in {HEIGHTS}\ncheck:   {check_path}")
+
+
+if __name__ == "__main__":
+    main()

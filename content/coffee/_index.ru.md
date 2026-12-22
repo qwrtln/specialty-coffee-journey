@@ -1,5 +1,5 @@
 ---
 title: "Журнал пачек кофе"
-description: "Всё, что я заварил дома с начала 2020 года."
-translated_from: ae8f36296d36e165a213f74b52ddfdc2bf24b2ea
+description: "Всё, что я заварил дома с начала 2020 года. Посмотрите все пачки на [коллаже.](/ru/coffee/wall/)"
+translated_from: aee3e9e443cc0a16f45107221ff2436377622b35
 ---

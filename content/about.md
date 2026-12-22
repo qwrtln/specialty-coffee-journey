@@ -11,7 +11,7 @@ build:
  - Brewing at home since 2020...
  - Making notes here about coffee and cafés since 2025...
 
-To get notifications about new posts, use the [RSS feed](/index.xml). If you'd like to get in touch, you can write me an email (replace emoji with an appropriate character):
+To get notifications about new posts, use the [RSS feed.](/index.xml) If you'd like to get in touch, you can write me an email (replace emoji with an appropriate character):
 `coffee ☕ qwrtln.nl`
 
 There is also my personal [tier list](/roaster-tier-list) of roasters.
